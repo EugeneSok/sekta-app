@@ -108,6 +108,16 @@
   .vs .now li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700}
   .vs .arrow{display:flex;align-items:center;color:var(--accent);font-family:var(--disp);font-size:2rem}
 
+  /* Дані — один раз: джерело → хто використовує */
+  .once{display:grid;gap:.75rem;margin-top:1.5rem;max-width:1100px}
+  .once .row{display:grid;grid-template-columns:minmax(220px,300px) auto 1fr;gap:1rem;align-items:center}
+  .once .src{background:rgba(35,44,28,.9);border:1px solid rgba(175,203,78,.55);border-radius:14px;padding:.75rem 1rem}
+  .once .src h3{font-family:var(--disp);font-size:1.05rem;color:var(--accent-hi);letter-spacing:.03em}
+  .once .src p{color:var(--text-muted);font-size:.8rem;line-height:1.4;margin-top:.15rem}
+  .once .to{color:var(--accent);font-family:var(--disp);font-size:1.5rem}
+  .once .uses{display:flex;flex-wrap:wrap;gap:.45rem}
+  .once .uses span{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:.84rem;color:var(--text)}
+  .once .uses span i{font-style:normal;color:var(--text-subtle);font-size:.76rem;margin-left:.35rem}
   /* Схеми */
   .diagram{width:100%;max-width:1060px;margin-top:1.3rem}
   .diagram svg{width:100%;height:auto;display:block;overflow:visible}
@@ -196,6 +206,8 @@
     .brand{font-size:clamp(2.4rem,14vw,3.6rem)}
     .proj-head{gap:.6rem}
     .vs{grid-template-columns:1fr;gap:.6rem}
+    .once .row{grid-template-columns:1fr;gap:.45rem}
+    .once .to{transform:rotate(90deg);width:max-content;margin-left:1rem;line-height:1}
     .vs .arrow{justify-content:center;transform:rotate(90deg);font-size:1.5rem}
     .diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
     .diagram svg{min-width:640px}
@@ -358,6 +370,47 @@
       <div class="kpi"><b>1</b><span>стандарт ролей і доступу</span></div>
       <div class="kpi"><b>0</b><span>відкритих файлів обміну</span></div>
       <div class="kpi"><b>100%</b><span>змін у журналі</span></div>
+    </div>
+  </section>
+
+  <!-- Дані — один раз -->
+  <section class="slide">
+    <div class="eyebrow">Єдина платформа · дані</div>
+    <h2>Вносиш один раз — працює всюди</h2>
+    <p class="lead">Кожен вид даних має <b>одне джерело</b> — службу, яка за нього відповідає. Решта сервісів беруть звідти лише потрібне. Ніхто не переписує ПІБ, звання чи відсутності вдруге, тож немає дублювання й розбіжностей між службами.</p>
+    <div class="once">
+      <div class="row">
+        <div class="src"><h3>HR · особовий склад</h3><p>ПІБ, звання, посада, підрозділ, особистий номер, зарахування й вибуття</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Стройовка<i>склад і його зміни</i></span>
+          <span>Логістика S4<i>кому видають майно</i></span>
+          <span>Бойова підготовка<i>список ОС</i></span>
+          <span>Combat<i>дані осіб</i></span>
+          <span>Облік майна S6<i>одержувачі</i></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="src"><h3>Стройовка · статуси</h3><p>Хто де на кожну дату: відпустка, лікарняний, відрядження, СБЗ</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Графік S3<i>відсутності в графіку</i></span>
+          <span>HR<i>дні на СБЗ</i></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="src"><h3>Графік S3 · наряди</h3><p>Наряди на десять днів наперед</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Стройовка<i>вкладка «Наряди»</i></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid cols4" style="margin-top:1.1rem">
+      <div class="card"><h3>Одне джерело правди</h3><p>За кожні дані відповідає одна служба — немає «двох версій» списку.</p></div>
+      <div class="card"><h3>Зміна доходить сама</h3><p>Виправили в джерелі — інші служби отримують оновлене без повторного введення.</p></div>
+      <div class="card"><h3>Без розбіжностей</h3><p>Стройова, графік і майно спираються на ті самі дані про людей.</p></div>
+      <div class="card"><h3>Менше ручної роботи</h3><p>Оператор вносить своє, а не переписує чуже — менше помилок і часу.</p></div>
     </div>
   </section>
 
