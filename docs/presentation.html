@@ -93,6 +93,12 @@
   .kpi b{display:block;font-family:var(--disp);font-size:clamp(2rem,5vw,3.3rem);color:var(--accent-hi);line-height:1;letter-spacing:.02em}
   .kpi span{color:var(--text-muted);font-size:.84rem}
 
+  /* Для чого — пронумеровані цілі */
+  .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.5rem;max-width:1200px}
+  .goals>div{background:rgba(27,32,22,.82);border:1px solid var(--border);border-radius:16px;padding:1rem 1.1rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .goals .num{display:block;font-family:var(--disp);font-weight:700;font-size:1.9rem;line-height:1;color:var(--accent);opacity:.9;margin-bottom:.45rem}
+  .goals h3{font-family:var(--disp);font-size:1.05rem;letter-spacing:.03em;color:var(--text);margin-bottom:.3rem}
+  .goals p{color:var(--text-muted);font-size:.84rem;line-height:1.45}
   /* Можливості сервісу — розділи з коротким описом */
   .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem .8rem;margin-top:1.2rem;max-width:1200px}
   .caps.c4{grid-template-columns:repeat(4,1fr)}
@@ -189,6 +195,7 @@
   @media(max-width:1100px) and (min-width:761px){
     .grid.cols4{grid-template-columns:repeat(3,1fr)}
     .caps,.caps.c4{grid-template-columns:repeat(2,1fr)}
+    .goals{grid-template-columns:repeat(2,1fr)}
   }
 
   @media(max-width:760px){
@@ -214,6 +221,8 @@
     .proj-head{gap:.6rem}
     .vs{grid-template-columns:1fr;gap:.6rem}
     .caps,.caps.c4{grid-template-columns:1fr;gap:.45rem}
+    .goals{grid-template-columns:1fr;gap:.55rem}
+    .goals .num{font-size:1.5rem}
     .once .row{grid-template-columns:1fr;gap:.45rem}
     .once .to{transform:rotate(90deg);width:max-content;margin-left:1rem;line-height:1}
     .vs .arrow{justify-content:center;transform:rotate(90deg);font-size:1.5rem}
@@ -285,7 +294,22 @@
     </div>
   </section>
 
-  <!-- 2 Виклик -->
+  <!-- 2 Для чого -->
+  <section class="slide">
+    <div class="eyebrow">Для чого</div>
+    <h2>Для чого ми це робимо</h2>
+    <p class="lead">Мета — щоб підрозділ працював з інформацією <b>як єдине ціле</b>: швидко, точно, під контролем і без витоків.</p>
+    <div class="goals">
+      <div><span class="num">01</span><h3>Єдина платформа S-структури</h3><p>Усі служби — в одній системі. Напрацьоване однією службою одразу доходить до інших у тій частині, що їх стосується.</p></div>
+      <div><span class="num">02</span><h3>Незалежність від людей</h3><p>Збір і обробку інформації закладено в систему: робота не тримається на кількох фахівцях, новий оператор стає до роботи швидко.</p></div>
+      <div><span class="num">03</span><h3>Звіти й доповіді за хвилини</h3><p>Звіти за будь-який період формуються з наявних даних — без ручних підрахунків і переписування.</p></div>
+      <div><span class="num">04</span><h3>Захист інформації</h3><p>Дані не лежать відкрито на флешках і в месенджерах; кожен бачить лише те, що йому потрібно для служби.</p></div>
+      <div><span class="num">05</span><h3>Контроль і відповідальність</h3><p>Кожна зміна — з автором і часом; помилки й недоопрацьовані процеси видно одразу.</p></div>
+      <div><span class="num">06</span><h3>Плановість і аналітика</h3><p>Облік і заявки в плановому режимі, аналітика по кожному напряму роботи.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 Виклик -->
   <section class="slide">
     <div class="eyebrow">Виклик</div>
     <h2>Інформація підрозділу розпорошена — і відкрита</h2>
@@ -317,9 +341,9 @@
     </div>
   </section>
 
-  <!-- 3 S-структура як єдине ціле -->
+  <!-- 4 S-структура як єдине ціле -->
   <section class="slide">
-    <div class="eyebrow">Мета</div>
+    <div class="eyebrow">Єдина платформа</div>
     <h2>S-структура як єдине ціле</h2>
     <p class="lead">Кожна служба працює у своєму сервісі, але всі вони — частини однієї платформи: спільний вхід, однакові правила доступу, спільні дані про людей, один журнал подій.</p>
     <div class="diagram">
@@ -354,7 +378,7 @@
     </div>
   </section>
 
-  <!-- 4 Дані — один раз -->
+  <!-- 5 Дані — один раз -->
   <section class="slide">
     <div class="eyebrow">Єдина платформа · дані</div>
     <h2>Вносиш один раз — працює всюди</h2>
@@ -395,7 +419,7 @@
     </div>
   </section>
 
-  <!-- 5 Один стандарт -->
+  <!-- 6 Один стандарт -->
   <section class="slide">
     <div class="eyebrow">Єдина платформа</div>
     <h2>Один стандарт для всіх служб</h2>
@@ -416,7 +440,7 @@
     </div>
   </section>
 
-  <!-- 6 Сервіси — огляд -->
+  <!-- 7 Сервіси — огляд -->
   <section class="slide">
     <div class="eyebrow">Сервіси платформи</div>
     <h2>Кожна служба — свій сервіс</h2>
@@ -436,7 +460,7 @@
     </div>
   </section>
 
-  <!-- 7 HR -->
+  <!-- 8 HR -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S1</div>
     <div class="proj-head"><span class="proj-tag">S1</span><h2>Особовий склад (HR)</h2></div>
@@ -459,7 +483,7 @@
     </div>
   </section>
 
-  <!-- 8 Стройовка -->
+  <!-- 9 Стройовка -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S1</div>
     <div class="proj-head"><span class="proj-tag">S1</span><h2>Стройовка</h2></div>
@@ -482,7 +506,7 @@
     </div>
   </section>
 
-  <!-- 9 S3 -->
+  <!-- 10 S3 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S3</div>
     <div class="proj-head"><span class="proj-tag">S3</span><h2>Графік S3</h2></div>
@@ -501,7 +525,7 @@
     </div>
   </section>
 
-  <!-- 10 Combat -->
+  <!-- 11 Combat -->
   <section class="slide">
     <div class="eyebrow">Сервіси · бойова робота</div>
     <div class="proj-head"><span class="proj-tag">S1–S6</span><h2>Combat</h2></div>
@@ -525,7 +549,7 @@
     </div>
   </section>
 
-  <!-- 11 БП -->
+  <!-- 12 БП -->
   <section class="slide">
     <div class="eyebrow">Сервіси · підготовка</div>
     <div class="proj-head"><span class="proj-tag">БП</span><h2>Бойова підготовка</h2></div>
@@ -543,7 +567,7 @@
     </div>
   </section>
 
-  <!-- 12 S4 -->
+  <!-- 13 S4 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S4</div>
     <div class="proj-head"><span class="proj-tag">S4</span><h2>Логістика S4</h2></div>
@@ -564,7 +588,7 @@
     </div>
   </section>
 
-  <!-- 13 Обʼєднаний склад -->
+  <!-- 14 Обʼєднаний склад -->
   <section class="slide">
     <div class="eyebrow">Сервіси · майно</div>
     <div class="proj-head"><span class="proj-tag">S4</span><h2>Обʼєднаний склад</h2></div>
@@ -579,7 +603,7 @@
     </div>
   </section>
 
-  <!-- 13а Облік майна (БАК) -->
+  <!-- 15 Облік майна (БАК) -->
   <section class="slide">
     <div class="eyebrow">Сервіси · майно</div>
     <div class="proj-head"><span class="proj-tag">S4</span><h2>Облік майна (БАК)</h2></div>
@@ -594,7 +618,7 @@
     </div>
   </section>
 
-  <!-- 14 S5 -->
+  <!-- 16 S5 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S5</div>
     <div class="proj-head"><span class="proj-tag">S5</span><h2>Закупки та потреби</h2></div>
@@ -612,7 +636,7 @@
     </div>
   </section>
 
-  <!-- 15 S6 -->
+  <!-- 17 S6 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S6</div>
     <div class="proj-head"><span class="proj-tag">S6</span><h2>Облік майна S6 і документообіг</h2></div>
@@ -633,7 +657,7 @@
     </div>
   </section>
 
-  <!-- 16 Оповіщення -->
+  <!-- 18 Оповіщення -->
   <section class="slide">
     <div class="eyebrow">Сервіси · оповіщення</div>
     <div class="proj-head"><span class="proj-tag soon">незабаром</span><h2>Оповіщення</h2></div>
@@ -648,7 +672,7 @@
     </div>
   </section>
 
-  <!-- 17 Sekta APP -->
+  <!-- 19 Sekta APP -->
   <section class="slide">
     <div class="eyebrow">Доступ до сервісів</div>
     <div class="proj-head"><span class="proj-tag">APP</span><h2>Sekta APP</h2></div>
@@ -663,7 +687,7 @@
     </ul>
   </section>
 
-  <!-- 18 Безпека: архітектура машини -->
+  <!-- 20 Безпека: архітектура машини -->
   <section class="slide">
     <div class="eyebrow">Безпека · архітектура</div>
     <h2>Одна служба — одна захищена машина</h2>
@@ -716,7 +740,7 @@
     </div>
   </section>
 
-  <!-- 19 Ролі й доступ -->
+  <!-- 21 Ролі й доступ -->
   <section class="slide">
     <div class="eyebrow">Безпека · доступ</div>
     <h2>Розмежований доступ — аж до перегляду</h2>
@@ -741,7 +765,7 @@
     </div>
   </section>
 
-  <!-- 20 Шифрований обмін -->
+  <!-- 22 Шифрований обмін -->
   <section class="slide">
     <div class="eyebrow">Безпека · обмін між службами</div>
     <h2>Шифрований обмін між сервісами</h2>
@@ -773,7 +797,7 @@
     </div>
   </section>
 
-  <!-- 21 Шифрований файл -->
+  <!-- 23 Шифрований файл -->
   <section class="slide">
     <div class="eyebrow">Безпека · експорт</div>
     <h2>Файл, який відкриє лише довірений сервіс</h2>
@@ -817,7 +841,7 @@
     </div>
   </section>
 
-  <!-- 22 Мінімум відкритих даних -->
+  <!-- 24 Мінімум відкритих даних -->
   <section class="slide">
     <div class="eyebrow">Безпека · носії</div>
     <h2>Відкритих даних на носіях — мінімум</h2>
@@ -846,7 +870,7 @@
     </div>
   </section>
 
-  <!-- 23 Журнали -->
+  <!-- 25 Журнали -->
   <section class="slide">
     <div class="eyebrow">Безпека · контроль</div>
     <h2>Кожна дія залишає слід</h2>
@@ -861,7 +885,7 @@
     </div>
   </section>
 
-  <!-- 24 Загроза → захист -->
+  <!-- 26 Загроза → захист -->
   <section class="slide">
     <div class="eyebrow">Безпека · сценарії</div>
     <h2>Що буде, якщо…</h2>
@@ -884,7 +908,7 @@
     </div>
   </section>
 
-  <!-- 25 Відповідність -->
+  <!-- 27 Відповідність -->
   <section class="slide">
     <div class="eyebrow">Відповідність</div>
     <h2>Відповідність вимогам захисту інформації</h2>
@@ -899,7 +923,7 @@
     </div>
   </section>
 
-  <!-- 26 Закриття -->
+  <!-- 28 Закриття -->
   <section class="slide title-wrap">
     <svg class="mark" viewBox="0 0 100 122" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M50 14 L50 104"/><path d="M25 44 L25 86"/><path d="M75 44 L75 86"/><path d="M16 86 L84 86"/>
