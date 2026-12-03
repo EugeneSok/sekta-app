@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12160F">
+<meta name="theme-color" content="#070906">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Sekta — цифровізація процесів підрозділу">
+<meta name="description" content="Sekta 2.0 — єдина захищена платформа обробки інформації S-структури підрозділу">
 <title>Sekta — презентація</title>
 <link rel="icon" type="image/png" href="./logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
   :root{
+    --rail:#070906;
     --bg0:#0E1109; --bg1:#12160F; --bg2:#1B2016; --bg-elev:#232C1C;
     --border:#3A4728; --border-soft:#2C3620;
     --text:#EFF1E7; --text-dim:#C7CDB8; --text-muted:#8A957A; --text-subtle:#6C7B54;
@@ -25,23 +26,23 @@
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  html{background:var(--bg1)}
-  body{font-family:var(--sans);color:var(--text);background:var(--bg1);overflow:hidden}
-  /* overscan: canvas вилазить за viewport на 40px усіх боків → покриває гарантовано,
-     незалежно від адрес-бару / підтримки dvh|lvh (крайні лінії — декор, обрізка не важлива) */
-  #topo{position:fixed;top:-40px;left:-40px;width:calc(100vw + 80px);
-    height:calc(100vh + 80px);height:calc(100lvh + 80px);pointer-events:none;z-index:0}
+  /* Тло — як на сторінці завантаження (вхід): майже чорне з оливковим сяйвом згори */
+  html{background:var(--rail)}
+  body{font-family:var(--sans);color:var(--text);overflow:hidden;
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(79,106,34,.22),transparent 60%),var(--rail)}
 
   #deck{position:fixed;inset:0;z-index:1}
   .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:7vh 8vw;opacity:0;transition:opacity .4s ease}
   .slide.on{display:flex;opacity:1;animation:rise .5s ease}
+  /* блоки слайда не стискаються (схема й таблиця з прокруткою інакше обрізаються) — слайд гортається */
+  .slide>*{flex-shrink:0}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.slide.on{animation:none}.slide{transition:none}}
 
   .eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
   h1{font-family:var(--disp);font-weight:700;line-height:1.05;letter-spacing:.04em}
   h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:.03em;margin-bottom:.4rem}
-  .lead{color:var(--text-dim);font-size:clamp(1rem,1.5vw,1.2rem);max-width:62ch;line-height:1.55}
+  .lead{color:var(--text-dim);font-size:clamp(1rem,1.5vw,1.2rem);max-width:66ch;line-height:1.55}
+  .lead b{color:var(--text);font-weight:600}
   .sub{color:var(--text-muted);font-size:.88rem;margin-top:.3rem}
 
   /* Title */
@@ -51,7 +52,8 @@
   .brand{font-family:var(--disp);font-weight:700;font-size:clamp(3rem,9vw,6.2rem);line-height:.95;letter-spacing:.14em}
   .brand small{display:block;font-family:var(--mono);font-size:clamp(.7rem,1.4vw,.95rem);letter-spacing:.22em;color:var(--text-muted);text-transform:uppercase;margin-top:1.1rem;font-weight:400}
   .rule{width:120px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin:1.7rem 0;border-radius:2px}
-  .badge{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.8rem;color:var(--text-dim);font-family:var(--mono);margin-top:1.6rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.8rem;color:var(--text-dim);font-family:var(--mono)}
   .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -66,33 +68,104 @@
   .card .hd{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.28rem}
   .card h3{font-family:var(--disp);font-size:1.02rem;font-weight:700;letter-spacing:.03em;color:var(--accent-hi)}
   .card p{color:var(--text-muted);font-size:.82rem;line-height:1.45}
+  .card .ic{width:30px;height:30px;margin-bottom:.55rem;color:var(--accent)}
+  .card.key{border-color:rgba(175,203,78,.5);background:rgba(35,44,28,.9)}
 
-  /* LOCAL / VPN badge */
-  .svc{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;padding:.16rem .46rem;border-radius:6px;font-weight:700;text-transform:uppercase;flex-shrink:0}
-  .svc.local{color:var(--green);border:1px solid rgba(108,191,63,.5);background:rgba(108,191,63,.12)}
-  .svc.vpn{color:var(--yellow);border:1px solid rgba(231,194,74,.5);background:rgba(231,194,74,.12)}
+  /* S-напрям на картці сервісу */
+  .stag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;padding:.16rem .46rem;border-radius:6px;font-weight:700;text-transform:uppercase;flex-shrink:0;color:var(--accent);border:1px solid rgba(175,203,78,.45);background:rgba(175,203,78,.1)}
+  .stag.soon{color:var(--yellow);border-color:rgba(231,194,74,.5);background:rgba(231,194,74,.12)}
 
-  /* Project detail */
-  .proj-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-bottom:.2rem}
+  /* Service detail */
+  .proj-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-bottom:.4rem}
+  .proj-head h2{margin-bottom:0}
   .proj-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:.28rem .6rem;border-radius:7px;font-weight:700}
+  .proj-tag.soon{background:var(--yellow)}
   .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
   .chip{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:.5rem .95rem;font-size:.86rem;color:var(--text);display:inline-flex;gap:.5rem;align-items:center}
   .chip b{color:var(--accent-hi);font-weight:700}
   .chip .cd{color:var(--text-subtle);font-size:.76rem}
-  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 2rem;margin-top:1.7rem;max-width:78ch}
-  .feat li{list-style:none;color:var(--text-muted);font-size:.9rem;line-height:1.45;padding-left:1.2rem;position:relative}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 2rem;margin-top:1.5rem;max-width:84ch}
+  .feat li{list-style:none;color:var(--text-muted);font-size:.92rem;line-height:1.45;padding-left:1.2rem;position:relative}
   .feat li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
   .feat li b{color:var(--text-dim);font-weight:600}
-
-  /* stack + flow */
-  .stackrow{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
-  .pill{background:rgba(27,32,22,.82);border:1px solid var(--border);border-radius:14px;padding:.9rem 1.2rem;flex:1;min-width:180px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .pill h4{color:var(--accent-hi);font-family:var(--disp);font-size:1.02rem;letter-spacing:.03em;margin-bottom:.25rem}
-  .pill p{color:var(--text-muted);font-size:.84rem;line-height:1.45}
 
   .kpis{display:flex;gap:2.5rem;margin-top:1.8rem;flex-wrap:wrap}
   .kpi b{display:block;font-family:var(--disp);font-size:clamp(2rem,5vw,3.3rem);color:var(--accent-hi);line-height:1;letter-spacing:.02em}
   .kpi span{color:var(--text-muted);font-size:.84rem}
+
+  /* Для чого — пронумеровані цілі */
+  .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.5rem;max-width:1200px}
+  .goals>div{background:rgba(27,32,22,.82);border:1px solid var(--border);border-radius:16px;padding:1rem 1.1rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .goals .num{display:block;font-family:var(--disp);font-weight:700;font-size:1.9rem;line-height:1;color:var(--accent);opacity:.9;margin-bottom:.45rem}
+  .goals h3{font-family:var(--disp);font-size:1.05rem;letter-spacing:.03em;color:var(--text);margin-bottom:.3rem}
+  .goals p{color:var(--text-muted);font-size:.84rem;line-height:1.45}
+  /* Можливості сервісу — розділи з коротким описом */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem .8rem;margin-top:1.2rem;max-width:1200px}
+  .caps.c4{grid-template-columns:repeat(4,1fr)}
+  .caps>div{background:rgba(27,32,22,.82);border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .caps b{display:block;font-family:var(--disp);color:var(--accent-hi);font-size:.95rem;letter-spacing:.02em;margin-bottom:.12rem}
+  .caps span{display:block;color:var(--text-muted);font-size:.8rem;line-height:1.4}
+  /* Було / стало */
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch;margin-top:1.6rem;max-width:1100px}
+  .vs .col{border-radius:16px;padding:1.1rem 1.2rem;border:1px solid var(--border);background:rgba(27,32,22,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .vs .col.was{border-color:rgba(229,83,60,.35)}
+  .vs .col.now{border-color:rgba(175,203,78,.55);background:rgba(35,44,28,.9)}
+  .vs h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.7rem}
+  .vs .was h3{color:var(--red)}
+  .vs .now h3{color:var(--accent)}
+  .vs li{list-style:none;color:var(--text-dim);font-size:.92rem;line-height:1.45;padding:.32rem 0 .32rem 1.4rem;position:relative;border-top:1px solid var(--border-soft)}
+  .vs li:first-child{border-top:0}
+  .vs .was li::before{content:'✕';position:absolute;left:0;color:var(--red);font-size:.8rem;top:.42rem}
+  .vs .now li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700}
+  .vs .arrow{display:flex;align-items:center;color:var(--accent);font-family:var(--disp);font-size:2rem}
+
+  /* Дані — один раз: джерело → хто використовує */
+  .once{display:grid;gap:.75rem;margin-top:1.5rem;max-width:1100px}
+  .once .row{display:grid;grid-template-columns:minmax(220px,300px) auto 1fr;gap:1rem;align-items:center}
+  .once .src{background:rgba(35,44,28,.9);border:1px solid rgba(175,203,78,.55);border-radius:14px;padding:.75rem 1rem}
+  .once .src h3{font-family:var(--disp);font-size:1.05rem;color:var(--accent-hi);letter-spacing:.03em}
+  .once .src p{color:var(--text-muted);font-size:.8rem;line-height:1.4;margin-top:.15rem}
+  .once .to{color:var(--accent);font-family:var(--disp);font-size:1.5rem}
+  .once .uses{display:flex;flex-wrap:wrap;gap:.45rem}
+  .once .uses span{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:.84rem;color:var(--text)}
+  .once .uses span i{font-style:normal;color:var(--text-subtle);font-size:.76rem;margin-left:.35rem}
+  /* Схеми */
+  .diagram{width:100%;max-width:1060px;margin-top:1.3rem}
+  .diagram svg{width:100%;height:auto;display:block;overflow:visible}
+  .diagram .n{fill:rgba(27,32,22,.92);stroke:var(--border);stroke-width:1.5}
+  .diagram .n.hub{fill:rgba(35,44,28,.96);stroke:var(--accent);stroke-width:2}
+  .diagram .frame{fill:none;stroke:var(--border);stroke-width:1.5;stroke-dasharray:7 6}
+  .diagram .t{fill:var(--text);font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.03em}
+  .diagram .t.hub{fill:var(--accent-hi);font-size:24px;letter-spacing:.12em}
+  .diagram .s{fill:var(--text-muted);font-family:var(--sans);font-size:13.5px}
+  .diagram .lbl{fill:var(--accent);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+  .diagram .lbl.red{fill:var(--red)}
+  .diagram .lbl.dim{fill:var(--text-subtle)}
+  .diagram .ln{stroke:var(--border);stroke-width:1.6;fill:none}
+  .diagram .flow{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:7 7;animation:flow 1.4s linear infinite}
+  .diagram .flow.slow{animation-duration:2.6s}
+  .diagram .cut{stroke:var(--red);stroke-width:2;fill:none;stroke-dasharray:4 6}
+  .diagram .pw{stroke:var(--yellow);stroke-width:1.8;fill:none;stroke-dasharray:3 6}
+  .diagram .lbl.yel{fill:var(--yellow)}
+  .diagram .lock{fill:none;stroke:var(--accent-hi);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .diagram .arrowhead{fill:var(--accent)}
+  @keyframes flow{to{stroke-dashoffset:-28}}
+
+  /* Матриця ролей */
+  .matrix{border-collapse:separate;border-spacing:0;margin-top:1.4rem;width:100%;max-width:1060px;font-size:.88rem;
+    background:rgba(27,32,22,.82);border:1px solid var(--border);border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .matrix th,.matrix td{padding:.62rem .8rem;text-align:left;border-top:1px solid var(--border-soft)}
+  .matrix thead th{border-top:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;background:rgba(35,44,28,.9)}
+  .matrix tbody th{color:var(--text-dim);font-weight:500}
+  .matrix td{color:var(--text-muted);white-space:nowrap}
+  .matrix .y{color:var(--accent-hi);font-weight:700}
+  .matrix .p{color:var(--yellow)}
+  .matrix .x{color:var(--red);opacity:.85}
+  /* Загроза → захист */
+  .matrix.tz{font-size:.86rem}
+  .matrix.tz td{white-space:normal;color:var(--text-dim);line-height:1.4}
+  .matrix.tz tbody th{width:34%;color:var(--text);font-weight:600;padding-left:2.1rem;position:relative}
+  .matrix.tz tbody th::before{content:'✕';position:absolute;left:.85rem;color:var(--red);font-size:.8rem}
 
   /* chrome */
   #bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:20;transition:width .3s;box-shadow:0 0 12px rgba(175,203,78,.6)}
@@ -113,12 +186,24 @@
   .nav:disabled{opacity:.25;cursor:default}
   #prev{left:16px}#next{right:16px}
 
+  /* невисокі екрани (ноутбук 1366×768): слайд гортається, а не обрізається */
+  @media(max-height:820px) and (min-width:761px){
+    .slide{justify-content:flex-start;overflow-y:auto;padding:6vh 8vw 52px}
+    .diagram{max-width:900px;margin-top:1rem}
+  }
+
+  @media(max-width:1100px) and (min-width:761px){
+    .grid.cols4{grid-template-columns:repeat(3,1fr)}
+    .caps,.caps.c4{grid-template-columns:repeat(2,1fr)}
+    .goals{grid-template-columns:repeat(2,1fr)}
+  }
+
   @media(max-width:760px){
     /* кнопки — вниз по кутах (не з боків) */
     .nav{top:auto;transform:none;bottom:14px;width:46px;height:46px;font-size:24px;opacity:.95}
     #prev{left:12px;right:auto}
     #next{right:12px;left:auto}
-    .slide{padding:6vh 6vw 82px;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .slide{padding:64px 16px 82px;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
     h2{font-size:clamp(1.4rem,6vw,2rem)}
     .lead{font-size:.95rem;line-height:1.5}
     .grid{gap:.6rem}
@@ -134,331 +219,720 @@
     .kpi b{font-size:clamp(1.8rem,9vw,2.6rem)}
     .brand{font-size:clamp(2.4rem,14vw,3.6rem)}
     .proj-head{gap:.6rem}
+    .vs{grid-template-columns:1fr;gap:.6rem}
+    .caps,.caps.c4{grid-template-columns:1fr;gap:.45rem}
+    .goals{grid-template-columns:1fr;gap:.55rem}
+    .goals .num{font-size:1.5rem}
+    .once .row{grid-template-columns:1fr;gap:.45rem}
+    .once .to{transform:rotate(90deg);width:max-content;margin-left:1rem;line-height:1}
+    .vs .arrow{justify-content:center;transform:rotate(90deg);font-size:1.5rem}
+    .diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram svg{min-width:640px}
+    .matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .matrix{font-size:.8rem}
     #foot,.hint{display:none}
     #home{padding:5px 9px;font-size:.7rem}
     #num{display:none}
     #dots{bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 140px)}
   }
 
+  @media(prefers-reduced-motion:reduce){
+    .slide.on{animation:none}.slide{transition:none}
+    .diagram .flow{animation:none}
+    .badge .dot{animation:none}
+  }
+
   @media print{
     @page{size:A4 landscape;margin:0}
-    html,body{overflow:visible;height:auto;background:var(--bg1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    #topo,#bar,#dots,#num,#foot,#home,.hint,.nav{display:none!important}
+    html,body{overflow:visible;height:auto;background:var(--rail)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #bar,#dots,#num,#foot,#home,.hint,.nav{display:none!important}
     #deck{position:static}
-    .slide{position:relative;inset:auto;display:flex!important;opacity:1!important;animation:none!important;width:100%;min-height:100vh;height:100vh;page-break-after:always;break-after:page;border-bottom:1px solid var(--border)}
+    .slide{position:relative;inset:auto;display:flex!important;opacity:1!important;animation:none!important;width:100%;min-height:100vh;height:100vh;overflow:hidden;justify-content:center;page-break-after:always;break-after:page;border-bottom:1px solid var(--border)}
     .card:hover{transform:none;box-shadow:none}
+    .diagram .flow{animation:none}
   }
 </style>
 </head>
 <body>
-<canvas id="topo"></canvas>
 <div id="bar"></div>
 <a id="home" href="./index.html">← Портал Sekta</a>
 <div class="hint">‹ › або стрілки ← → · свайп · F — екран · Ctrl/Cmd+P → PDF</div>
-<div id="foot">SEKTA · цифровізація процесів підрозділу</div>
+<div id="foot">SEKTA 2.0 · єдина захищена платформа S-структури</div>
 <div id="num"></div>
 <button id="prev" class="nav" aria-label="Назад">‹</button>
 <button id="next" class="nav" aria-label="Далі">›</button>
 
+<!-- Значки (лінійні, колір — currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/></g></symbol>
+    <symbol id="i-sig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M14 17.5h-4a3 3 0 0 1-3-3V10"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><rect x="9" y="13" width="6" height="5" rx="1"/><path d="M10.5 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></g></symbol>
+  </defs>
+</svg>
+
 <div id="deck">
 
-  <!-- 1 Title -->
+  <!-- 1 Титул -->
   <section class="slide title-wrap">
-    <svg class="mark" viewBox="0 0 100 122" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <svg class="mark" viewBox="0 0 100 122" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M50 14 L50 104"/><path d="M25 44 L25 86"/><path d="M75 44 L75 86"/><path d="M16 86 L84 86"/>
       <path d="M43 25 L50 14 L57 25"/><path d="M19 53 L25 44 L31 53"/><path d="M69 53 L75 44 L81 53"/><path d="M43 98 L50 111 L57 98"/>
     </svg>
-    <div class="brand">SEKTA<small>цифровізація процесів підрозділу на рівні S-структури</small></div>
+    <div class="brand">SEKTA<small>єдина захищена платформа обробки інформації S-структури</small></div>
     <div class="rule"></div>
-    <p class="lead">Єдина екосистема сервісів для обліку особового складу, службово-бойової діяльності, логістичного забезпечення, інженерної служби, бойової підготовки та процесу закупівель — на одному стеку, з наскрізним аудитом і контролем доступу.</p>
-    <div class="badge"><span class="dot"></span>внутрішній реліз · презентація</div>
+    <p class="lead">Особовий склад, стройова, графік, бойова підготовка, бойова робота, логістика, майно, закупки й оповіщення — <b>в одній системі</b>, з розмежованим доступом, шифрованим обміном між службами й повною історією кожної дії.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>Sekta 2.0</span>
+      <span class="badge">працює без інтернету</span>
+      <span class="badge">профілі НАД № 409 / № 419</span>
+    </div>
   </section>
 
-  <!-- 2 Що це -->
+  <!-- 2 Для чого -->
   <section class="slide">
-    <div class="eyebrow">Огляд</div>
-    <h2>Що таке Sekta і які проблеми вона має вирішувати</h2>
-    <p class="lead">Набір незалежних сервісів обліку для військового підрозділу на спільному стеку, який працює офлайн у межах локальної мережі. Кожен самодостатній; усі закриті єдиним гейтом і мають наскрізний аудит «хто / коли / звідки».</p>
-    <div class="grid cols2" style="margin-top:1.3rem">
-      <div class="card"><div class="hd"><h3>Незалежність від кадрового потенціалу</h3></div><p>Напрацьовані механізми збору й обробки інформації — робота не залежить від наявності фахівців зі знанням Excel чи інших інструментів.</p></div>
-      <div class="card"><div class="hd"><h3>Плановий облік + аналітика</h3></div><p>Внесення поточної інформації та формування заявок у плановому режимі; у перспективі — аналітика по кожному напряму роботи.</p></div>
-      <div class="card"><div class="hd"><h3>Звіти та доповіді</h3></div><p>Формування звітів і доповідей з наявної інформації за різні періоди.</p></div>
-      <div class="card"><div class="hd"><h3>Контроль помилок</h3></div><p>Базовий набір обробки помилок у кожному сервісі — оперативно видно хибу чи недоопрацьований процес.</p></div>
-      <div class="card"><div class="hd"><h3>Синхронізація між секціями</h3></div><p>Кожна секція веде свій напрям; напрацьована інформація одразу передається в сервіс іншої секції в частині, що її стосується.</p></div>
+    <div class="eyebrow">Для чого</div>
+    <h2>Для чого ми це робимо</h2>
+    <p class="lead">Мета — щоб підрозділ працював з інформацією <b>як єдине ціле</b>: швидко, точно, під контролем і без витоків.</p>
+    <div class="goals">
+      <div><span class="num">01</span><h3>Єдина платформа S-структури</h3><p>Усі служби — в одній системі. Напрацьоване однією службою одразу доходить до інших у тій частині, що їх стосується.</p></div>
+      <div><span class="num">02</span><h3>Незалежність від людей</h3><p>Збір і обробку інформації закладено в систему: робота не тримається на кількох фахівцях, новий оператор стає до роботи швидко.</p></div>
+      <div><span class="num">03</span><h3>Звіти й доповіді за хвилини</h3><p>Звіти за будь-який період формуються з наявних даних — без ручних підрахунків і переписування.</p></div>
+      <div><span class="num">04</span><h3>Захист інформації</h3><p>Дані не лежать відкрито на флешках і в месенджерах; кожен бачить лише те, що йому потрібно для служби.</p></div>
+      <div><span class="num">05</span><h3>Контроль і відповідальність</h3><p>Кожна зміна — з автором і часом; помилки й недоопрацьовані процеси видно одразу.</p></div>
+      <div><span class="num">06</span><h3>Плановість і аналітика</h3><p>Облік і заявки в плановому режимі, аналітика по кожному напряму роботи.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 Виклик -->
+  <section class="slide">
+    <div class="eyebrow">Виклик</div>
+    <h2>Інформація підрозділу розпорошена — і відкрита</h2>
+    <p class="lead">Кожна служба веде свій облік своїми засобами. Ті самі дані про людей і майно вносяться кілька разів, а передаються флешками й месенджерами у відкритому вигляді.</p>
+    <div class="vs">
+      <div class="col was">
+        <h3>Було</h3>
+        <ul>
+          <li>Десятки таблиць і папок, у кожної служби — свої</li>
+          <li>Ті самі ПІБ, звання, посади — вручну в кожен облік</li>
+          <li>Відкриті файли з персональними даними на флешках і в чатах</li>
+          <li>Доступ «усім усе» або нікому — без розмежування</li>
+          <li>Невідомо, хто, коли і що змінив</li>
+          <li>Робота тримається на кількох людях, що знають Excel</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col now">
+        <h3>Стало</h3>
+        <ul>
+          <li>Одна платформа: однакові сервіси для всіх служб</li>
+          <li>Дані вносяться один раз і самі доходять до служб, яким потрібні</li>
+          <li>Обмін — лише шифрованим каналом чи шифрованим файлом</li>
+          <li>Ролі й дозволи — до кожної сторінки й кожної дії</li>
+          <li>Журнал «хто / коли / звідки / було → стало», який не змінити</li>
+          <li>Процес закладено в систему — не залежить від окремих фахівців</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 S-структура як єдине ціле -->
+  <section class="slide">
+    <div class="eyebrow">Єдина платформа</div>
+    <h2>S-структура як єдине ціле</h2>
+    <p class="lead">Кожна служба працює у своєму сервісі, але всі вони — частини однієї платформи: спільний вхід, однакові правила доступу, спільні дані про людей, один журнал подій.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Служби S1, S3, S4, S5, S6, бойова підготовка й оповіщення навколо єдиної платформи Sekta">
+        <g>
+          <path class="flow slow" d="M500 215 L150 70"/><path class="flow slow" d="M500 215 L150 215"/><path class="flow slow" d="M500 215 L150 360"/>
+          <path class="flow slow" d="M500 215 L850 70"/><path class="flow slow" d="M500 215 L850 215"/><path class="flow slow" d="M500 215 L850 360"/>
+          <path class="flow slow" d="M500 215 L500 380"/>
+        </g>
+        <rect class="n hub" x="360" y="150" width="280" height="130" rx="18"/>
+        <text class="t hub" x="500" y="205" text-anchor="middle">SEKTA</text>
+        <text class="s" x="500" y="232" text-anchor="middle">вхід · ролі · обмін · журнал</text>
+        <text class="s" x="500" y="254" text-anchor="middle">одна платформа</text>
+
+        <rect class="n" x="10" y="30" width="290" height="80" rx="14"/>
+        <text class="t" x="30" y="63">S1 · Особовий склад</text><text class="s" x="30" y="88">HR · Стройовка</text>
+        <rect class="n" x="10" y="175" width="290" height="80" rx="14"/>
+        <text class="t" x="30" y="208">S3 · Бойова робота</text><text class="s" x="30" y="233">Графік · Combat</text>
+        <rect class="n" x="10" y="320" width="290" height="80" rx="14"/>
+        <text class="t" x="30" y="353">Бойова підготовка</text><text class="s" x="30" y="378">заняття · зрізи · звіти</text>
+
+        <rect class="n" x="700" y="30" width="290" height="80" rx="14"/>
+        <text class="t" x="720" y="63">S4 · Логістика</text><text class="s" x="720" y="88">майно · ПММ · ТО · склад</text>
+        <rect class="n" x="700" y="175" width="290" height="80" rx="14"/>
+        <text class="t" x="720" y="208">S5 · Закупки</text><text class="s" x="720" y="233">кошти · потреби · контрагенти</text>
+        <rect class="n" x="700" y="320" width="290" height="80" rx="14"/>
+        <text class="t" x="720" y="353">S6 · Майно й документи</text><text class="s" x="720" y="378">облік майна · документообіг</text>
+
+        <rect class="n" x="385" y="345" width="230" height="70" rx="14"/>
+        <text class="t" x="500" y="375" text-anchor="middle">Оповіщення</text><text class="s" x="500" y="398" text-anchor="middle">збір і прибуття</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5 Дані — один раз -->
+  <section class="slide">
+    <div class="eyebrow">Єдина платформа · дані</div>
+    <h2>Вносиш один раз — працює всюди</h2>
+    <p class="lead">Кожен вид даних має <b>одне джерело</b> — службу, яка за нього відповідає. Решта сервісів беруть звідти лише потрібне. Ніхто не переписує ПІБ, звання чи відсутності вдруге, тож немає дублювання й розбіжностей між службами.</p>
+    <div class="once">
+      <div class="row">
+        <div class="src"><h3>HR · особовий склад</h3><p>ПІБ, звання, посада, підрозділ, особистий номер, зарахування й вибуття</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Стройовка<i>склад і його зміни</i></span>
+          <span>Логістика S4<i>кому видають майно</i></span>
+          <span>Бойова підготовка<i>список ОС</i></span>
+          <span>Combat<i>дані осіб</i></span>
+          <span>Облік майна S6<i>одержувачі</i></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="src"><h3>Стройовка · статуси</h3><p>Хто де на кожну дату: відпустка, лікарняний, відрядження, СБЗ</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Графік S3<i>відсутності в графіку</i></span>
+          <span>HR<i>дні на СБЗ</i></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="src"><h3>Графік S3 · наряди</h3><p>Наряди на десять днів наперед</p></div>
+        <div class="to">→</div>
+        <div class="uses">
+          <span>Стройовка<i>вкладка «Наряди»</i></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid cols4" style="margin-top:1.1rem">
+      <div class="card"><h3>Одне джерело правди</h3><p>За кожні дані відповідає одна служба — немає «двох версій» списку.</p></div>
+      <div class="card"><h3>Зміна доходить сама</h3><p>Виправили в джерелі — інші служби отримують оновлене без повторного введення.</p></div>
+      <div class="card"><h3>Без розбіжностей</h3><p>Стройова, графік і майно спираються на ті самі дані про людей.</p></div>
+      <div class="card"><h3>Менше ручної роботи</h3><p>Оператор вносить своє, а не переписує чуже — менше помилок і часу.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 Один стандарт -->
+  <section class="slide">
+    <div class="eyebrow">Єдина платформа</div>
+    <h2>Один стандарт для всіх служб</h2>
+    <p class="lead">Сервіси побудовано однаково: той самий вхід, той самий вигляд, ті самі ролі, той самий спосіб оновлення. Навчився працювати в одному — працюєш у всіх.</p>
+    <div class="grid cols3">
+      <div class="card"><svg class="ic"><use href="#i-eye"/></svg><h3>Однаковий вигляд</h3><p>Ті самі таблиці, фільтри, форми й кнопки в кожному сервісі — перейти в іншу службу легко.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Однакові ролі</h3><p>Адміністратор, оператор, переглядач — однаково в кожному сервісі.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-net"/></svg><h3>Живі дані</h3><p>Внесене одним оператором одразу з’являється на екранах інших — без оновлення сторінки.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-log"/></svg><h3>Посібник у кожному сервісі</h3><p>Інструкція для оператора й адміністратора — прямо в сервісі, з PDF.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-key"/></svg><h3>Одна адмінка</h3><p>Користувачі, ролі, обмін між машинами, резервні копії — з браузера, без консолі.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-up"/></svg><h3>Оновлення одним файлом</h3><p>Нова версія ставиться з адмінки — однаково для кожного сервісу.</p></div>
     </div>
     <div class="kpis">
-      <div class="kpi"><b>12</b><span>сервісів у порталі</span></div>
-      <div class="kpi"><b>1</b><span>гейт (логін + 2FA)</span></div>
-      <div class="kpi"><b>100%</b><span>дій під аудитом</span></div>
+      <div class="kpi"><b>11</b><span>сервісів служб</span></div>
+      <div class="kpi"><b>1</b><span>стандарт ролей і доступу</span></div>
+      <div class="kpi"><b>0</b><span>відкритих файлів обміну</span></div>
+      <div class="kpi"><b>100%</b><span>змін у журналі</span></div>
     </div>
   </section>
 
-  <!-- 3 Сервіси (портал) -->
+  <!-- 7 Сервіси — огляд -->
   <section class="slide">
-    <div class="eyebrow">Портал Sekta</div>
-    <h2>Сервіси</h2>
+    <div class="eyebrow">Сервіси платформи</div>
+    <h2>Кожна служба — свій сервіс</h2>
     <div class="grid cols4">
-      <div class="card"><div class="hd"><h3>Sekta</h3></div><p>Електронний документообіг.</p></div>
-      <div class="card"><div class="hd"><h3>HR</h3></div><p>База даних S1.</p></div>
-      <div class="card"><div class="hd"><h3>S1</h3></div><p>Стройовка.</p></div>
-      <div class="card"><div class="hd"><h3>S3</h3></div><p>Графік службового навантаження + чергова служба.</p></div>
-      <div class="card"><div class="hd"><h3>Alarm</h3></div><p>Система оповіщення.</p></div>
-      <div class="card"><div class="hd"><h3>Бойова підготовка</h3></div><p>Облік результатів БП.</p></div>
-      <div class="card"><div class="hd"><h3>Інженерка</h3></div><p>Облік вибухових речовин та інженерних боєприпасів.</p></div>
-      <div class="card"><div class="hd"><h3>БАК</h3></div><p>Облік майна БАК.</p></div>
-      <div class="card"><div class="hd"><h3>S4</h3></div><p>Облік господарської діяльності, ПММ, автослужба (ремонт/запчастини).</p></div>
-      <div class="card"><div class="hd"><h3>S5</h3></div><p>Контроль закупок.</p></div>
-      <div class="card"><div class="hd"><h3>S6</h3></div><p>Облік майна S6.</p></div>
-      <div class="card"><div class="hd"><h3>Combat</h3></div><p>Планування і аналітика СБЗ.</p></div>
+      <div class="card"><div class="hd"><h3>Особовий склад</h3><span class="stag">S1</span></div><p>База ОС: картки, кадрові добірки, нагороди, рух.</p></div>
+      <div class="card"><div class="hd"><h3>Стройовка</h3><span class="stag">S1</span></div><p>Стройова записка на дату, події, звіти, рапорт.</p></div>
+      <div class="card"><div class="hd"><h3>Графік S3</h3><span class="stag">S3</span></div><p>Матриця статусів, наряди, сторінка чергового.</p></div>
+      <div class="card"><div class="hd"><h3>Combat</h3><span class="stag">S1–S6</span></div><p>Бойова робота в районі: облік, порядок, ISTAR, карта.</p></div>
+      <div class="card"><div class="hd"><h3>Бойова підготовка</h3><span class="stag">БП</span></div><p>Заняття, контрольні зрізи, відвідуваність, оцінки.</p></div>
+      <div class="card"><div class="hd"><h3>Логістика S4</h3><span class="stag">S4</span></div><p>Речове майно, ПММ, ТО техніки, генератори.</p></div>
+      <div class="card"><div class="hd"><h3>Обʼєднаний склад</h3><span class="stag">S4</span></div><p>Надходження, видача, витрата, Акт списання.</p></div>
+      <div class="card"><div class="hd"><h3>Облік майна (БАК)</h3><span class="stag">S4</span></div><p>Накладні, видача, втрати, залишки за серійними.</p></div>
+      <div class="card"><div class="hd"><h3>Закупки та потреби</h3><span class="stag">S5</span></div><p>Джерела коштів, закупки, потреби, контрагенти.</p></div>
+      <div class="card"><div class="hd"><h3>Облік майна S6</h3><span class="stag">S6</span></div><p>Майно служби зв’язку + документообіг служби.</p></div>
+      <div class="card"><div class="hd"><h3>Оповіщення</h3><span class="stag soon">незабаром</span></div><p>Оповіщення абонентів, табло прибуття.</p></div>
+      <div class="card key"><div class="hd"><h3>Адмінка + Sekta APP</h3><span class="stag">усі</span></div><p>Керування машиною й захищений клієнт для ПК і телефона.</p></div>
     </div>
   </section>
 
-  <!-- Sekta — ЕДО -->
+  <!-- 8 HR -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">Sekta</span><h2>Електронний документообіг</h2></div>
-    <p class="lead">Побудований на базі Nextcloud. Файли посадових осіб зберігаються не на USB-носіях (що підвищує ризик неконтрольованого руху інформації), а на акаунтах посадових осіб — з можливістю надати доступ до конкретного документа іншим особам у межах підрозділу та контролем прав доступу до файлу.</p>
+    <div class="eyebrow">Сервіси · S1</div>
+    <div class="proj-head"><span class="proj-tag">S1</span><h2>Особовий склад (HR)</h2></div>
+    <p class="lead">Єдина база особового складу — <b>первинне джерело даних про людей</b> для всієї платформи.</p>
+    <div class="caps">
+      <div><b>База даних</b><span>Активні, неактивні й кандидати; пошук і «Свій фільтр» за будь-якими полями; картка з фото, родинні звʼязки й дерево, PDF.</span></div>
+      <div><b>Кадри</b><span>Наступні звання, переміщення, довідки, УБД, контроль змін; кандидати (рекрути).</span></div>
+      <div><b>РОС</b><span>Нагороди, автотранспорт, близькі родичі, дні народження.</span></div>
+      <div><b>Соцсупровід</b><span>Поранення й лікування, діти, відпочинок.</span></div>
+      <div><b>БП і контроль S3</b><span>Освіта й курси, список на оповіщення, позивні.</span></div>
+      <div><b>Рух і статистика</b><span>Рух особового складу за період; початкове наповнення з таблиці.</span></div>
+      <div><b>Контроль повноти</b><span>Кому бракує обовʼязкових даних, контрольні дати, терміни звань.</span></div>
+      <div><b>Екран для ТВ</b><span>Кандидати, рух ОС, дні народження в кімнаті служби — оновлюється сам.</span></div>
+      <div><b>Експорт для сервісів</b><span>Шифрований файл для БП, Combat, S6, S4 — кожен отримує лише свої поля.</span></div>
+    </div>
     <div class="chips">
-      <span class="chip"><b>Регламент</b><span class="cd">єдиний цикл взаємодії</span></span>
+      <span class="chip"><b>→</b> Стройовка, S4 <span class="cd">захищений канал</span></span>
+      <span class="chip"><b>→</b> БП, Combat, S6, S4 <span class="cd">шифрований файл</span></span>
+      <span class="chip"><b>←</b> Стройовка <span class="cd">дні на СБЗ</span></span>
     </div>
-    <ul class="feat">
-      <li><b>Єдиний контур</b> — оператори, служби, керівники в одному циклі.</li>
-      <li><b>Аудит руху</b> — хто/коли/звідки на кожному кроці документа.</li>
-    </ul>
   </section>
 
-  <!-- HR -->
+  <!-- 9 Стройовка -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">HR</span><h2>База даних S1</h2></div>
-    <p class="lead">Повний облік військовослужбовця: від картки до кадрового руху, соцсупроводу й вітрини командира.</p>
-    <div class="chips">
-      <span class="chip"><b>База даних</b><span class="cd">повна картка в/сл: контракт, освіта, нагороди, поранення, родина; статуси ВПО/ТОТ</span></span>
-      <span class="chip"><b>Кадри</b><span class="cd">розрахунок наступного звання за днями на СБЗ, журнал змін «було → стало», кандидати-рекрути з етапами відбору</span></span>
-      <span class="chip"><b>РОС</b><span class="cd">нагороди (№ наказу, статус, фото), автотранспорт з техпаспортом, близькі родичі, дні народжень</span></span>
-      <span class="chip"><b>Соцсупровід</b><span class="cd">діти о/с, облік поранень і лікування, відпочинок / відпустки</span></span>
-      <span class="chip"><b>S3</b><span class="cd">позивні, проживання й контакти о/с для довідників і DOCX</span></span>
-      <span class="chip"><b>БП</b><span class="cd">освіта та спеціальності о/с; редагування блоку освіти прямо з таблиці</span></span>
-      <span class="chip"><b>Контроль</b><span class="cd">перевірка повноти даних + строки до чергових звань; історія змін</span></span>
-      <span class="chip"><b>TV</b><span class="cd">вітрина командира: стан кандидатів, звання, рух о/с</span></span>
-    </div>
-    <ul class="feat">
-      <li><b>Наступні звання</b> — розрахунок з урахуванням днів на СБЗ зі Стройовки (S1).</li>
-      <li><b>Заявки DOCX</b> — на звання й на довідки, за формою.</li>
-      <li><b>Розшукова картка + донесення</b> — PDF-картка в/сл, зведене донесення по о/с.</li>
-      <li><b>Вивантаження</b> — Експорт БП (CSV), уся база в Excel, статистика за період.</li>
-      <li><b>ВПО / ТОТ</b> — фільтри та позначки родини на окупованій території.</li>
-      <li><b>Контроль повноти даних</b> — критичні поля одним поглядом + журнал історії.</li>
-    </ul>
-  </section>
-
-  <!-- S1 — Стройовка -->
-  <section class="slide">
+    <div class="eyebrow">Сервіси · S1</div>
     <div class="proj-head"><span class="proj-tag">S1</span><h2>Стройовка</h2></div>
-    <p class="lead">Наявність особового складу підрозділу в реальному часі: статуси кожного, зведення по офіцерах / сержантах / солдатах і готові відомості.</p>
-    <div class="chips">
-      <span class="chip"><b>Стройовка</b><span class="cd">єдине місце вводу: статуси кожного, мультистатус (масова зміна багатьох ПІБ), поточні / майбутні статуси; підсумок офіцери / сержанти / солдати; друк · PDF по підрозділах</span></span>
-      <span class="chip"><b>Добова відомість</b><span class="cd">зріз наявності по підрозділах на обрану дату: за списком · у наявності · тимчасово відсутні за причинами; DOCX A4</span></span>
-      <span class="chip"><b>Укомплектованість</b><span class="cd">за штатом vs наявно, некомплект, % укомплектованості по категоріях (штат задається в Адмінці); DOCX</span></span>
-      <span class="chip"><b>Відомість відсутніх</b><span class="cd">таблиця підрозділи × причини (відрядження, відпустка, лікарняні…) по офіцерах / сержантах / солдатах / рекрутах; DOCX</span></span>
-      <span class="chip"><b>Наряди</b><span class="cd">сітка слотів чергової служби: клік → призначити / редагувати ПІБ на статус; діапазон дат з / по</span></span>
-      <span class="chip"><b>Узагальнені дані</b><span class="cd">періоди СБЗ і дні по кожному; зведення по статусах (СБЗ · відпустки · в строю · лікарняні); хто без відпустки за рік; Топ-10 за лікарняними; Рапорт 10к (DOCX)</span></span>
+    <p class="lead">Облік особового складу <b>на будь-яку дату</b>: хто в строю, хто відсутній і чому. Цифри рахує сервер з подій — без ручних підсумків.</p>
+    <div class="caps">
+      <div><b>Стройова записка</b><span>Аркуші A4 на дату: зведення, в строю, відсутні за статусами; пошук, PDF, друк, текст звіту.</span></div>
+      <div><b>Події</b><span>Статус особи діє від дати події до наступної; «Мультистатус» для кількох осіб, майбутні статуси, перевід.</span></div>
+      <div><b>Звіти</b><span>«Відсутні», «Добова відомість», «Укомплектованість» — DOCX і PDF.</span></div>
+      <div><b>Узагальнені дані</b><span>Відпустки, СБЗ, лікарняні; рапорт 10к за бланком.</span></div>
+      <div><b>Особовий склад</b><span>Картка особи, підрозділи й штат на дату, довідник статусів.</span></div>
+      <div><b>Зміни з HR</b><span>План змін особового складу з HR — оператор підтверджує позначене.</span></div>
+      <div><b>Наряди</b><span>Наряди з Графіка S3 на десять днів — лише перегляд.</span></div>
+      <div><b>Минулі дати</b><span>Записка на минулу дату — зі складом і штатом на ту дату.</span></div>
+      <div><b>Активність</b><span>Хто й що змінював, хто зараз у сервісі.</span></div>
     </div>
-    <ul class="feat">
-      <li><b>Дні на СБЗ</b> — джерело розрахунку вислуги в HR (S1).</li>
-      <li><b>Мультистатус + майбутні статуси</b> — планувати відсутність наперед.</li>
-      <li><b>Друк / PDF / DOCX</b> — готові відомості одним кліком.</li>
-      <li><b>Табло <span style="font-family:var(--mono)">/stroyovka</span></b> — публічна стройовка + добова.</li>
-    </ul>
+    <div class="chips">
+      <span class="chip"><b>→</b> S3 <span class="cd">статуси днів</span></span>
+      <span class="chip"><b>→</b> HR <span class="cd">дні на СБЗ</span></span>
+      <span class="chip"><b>←</b> HR, S3 <span class="cd">склад, наряди</span></span>
+    </div>
   </section>
 
-  <!-- S3 — Графік -->
+  <!-- 10 S3 -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">S3</span><h2>Графік службового навантаження</h2></div>
-    <p class="lead">Матриця статусів особового складу по днях місяця, реєстр о/с, наряди й чергова служба — планування службового навантаження.</p>
-    <div class="chips">
-      <span class="chip"><b>База о/с</b><span class="cd">реєстр: ПІБ · звання · посада · підрозділ · № групи; додавання, переміщення між підрозділами, фільтри активні / переміщені</span></span>
-      <span class="chip"><b>Внесення даних</b><span class="cd">статуси по днях (дата з / по); довідник статусів з пріоритетом (менше = вище) і прапорцем «у Наряди»</span></span>
-      <span class="chip"><b>Графік</b><span class="cd">матриця-місяць: дні × о/с зі статусами, фільтр підрозділів, черговий загону, вакант; завантаження DOCX</span></span>
-      <span class="chip"><b>Наряди</b><span class="cd">сітка слотів: клік → призначити / редагувати ПІБ на статус; діапазон дат</span></span>
-      <span class="chip"><b>Черговий <span style="font-family:var(--mono)">/ch</span></b><span class="cd">картка чергового загону + помічник, наряд дня, фото (лайтбокс)</span></span>
+    <div class="eyebrow">Сервіси · S3</div>
+    <div class="proj-head"><span class="proj-tag">S3</span><h2>Графік S3</h2></div>
+    <p class="lead">Графік служби по підрозділах. Відсутності <b>підтягуються зі Стройовки самі</b> — ніхто не переписує їх удруге.</p>
+    <div class="caps">
+      <div><b>Графік</b><span>Матриця місяця: особа × день, статуси й години; пошук, підсвітка, Excel.</span></div>
+      <div><b>Розділ 2</b><span>Той самий місяць за бланком — DOCX.</span></div>
+      <div><b>Наряди</b><span>Слоти нарядів на десять днів, призначення, попередження про дублі між підрозділами.</span></div>
+      <div><b>Внесення даних</b><span>Статуси людей на дати, таблиця записів, довідник статусів.</span></div>
+      <div><b>База людей</b><span>Підрозділи й їх порядок, склад, переміщення, вибуття, контроль даних.</span></div>
+      <div><b>Черговий</b><span>Вчора, сьогодні, завтра, післязавтра: наряд, події й фото дня.</span></div>
     </div>
-    <ul class="feat">
-      <li><b>Пікер місяць → графік</b> — крос-віджет broadcast, свіжий SELECT.</li>
-      <li><b>Довідник статусів</b> — пріоритет (менше = вище) + позначка «у наряди».</li>
-      <li><b>DOCX графіка</b> — автоматичне формування Розділ 1 і Розділ 2, рендер таблиці 1:1 у документ.</li>
-      <li><b>Аудит + сповіщення</b> — журнал змін розкладу.</li>
-    </ul>
+    <div class="chips">
+      <span class="chip"><b>←</b> Стройовка <span class="cd">відпустки, лікарняні, відрядження, СБЗ</span></span>
+      <span class="chip"><b>→</b> Стройовка <span class="cd">наряди</span></span>
+    </div>
   </section>
 
-  <!-- Alarm -->
+  <!-- 11 Combat -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">Alarm</span><h2>Система оповіщення</h2></div>
-    <p class="lead">Автоматичний обдзвін особового складу для оповіщення та збору — телефонія, Signal і табло прибуття в реальному часі.</p>
-    <div class="chips">
-      <span class="chip"><b>Оповіщення</b><span class="cd">увімкнути / вимкнути всіх, розіслати, черги набору, інтервал між дзвінками, обнулити</span></span>
-      <span class="chip"><b>Абоненти</b><span class="cd">імпорт і завантаження списку, блокування / розблокування, увімкнення кожного</span></span>
-      <span class="chip"><b>Табло прибуття</b><span class="cd">RFID-control наживо, останні події, скинути табло</span></span>
-      <span class="chip"><b>Телефонія (SIP)</b><span class="cd">+ шлюз, реєстрація на проксі, перевірочний дзвінок, голосовий дзвінок замість SMS, реєстрація номера (код / підтвердження)</span></span>
-      <span class="chip"><b>Signal</b><span class="cd">прив'язати акаунт (QR / linked device), розсилка партіями</span></span>
-      <span class="chip"><b>Сигнали та аудіо</b><span class="cd">готові сигнали, своє повідомлення, завантаження аудіо</span></span>
-      <span class="chip"><b>Налаштування + журнал</b><span class="cd">паролі доступу / системи, події системи, звіт report.html</span></span>
+    <div class="eyebrow">Сервіси · бойова робота</div>
+    <div class="proj-head"><span class="proj-tag">S1–S6</span><h2>Combat</h2></div>
+    <p class="lead">Облік особового складу й бойової роботи в районі — секції S1, S3, S4, S6 в одному сервісі, <b>кожна зі своїми дозволами</b>.</p>
+    <div class="caps c4">
+      <div><b>S1 · Облік</b><span>Хто в районі, заходи й виходи, відрядження, поранення; картка особи.</span></div>
+      <div><b>S1 · Виплати</b><span>Табель за місяць, рапорти DOCX, табель Excel.</span></div>
+      <div><b>S3 · Бойовий порядок</b><span>Позиції чергування й заходів, доповіді, нагадування, звіт DOCX, KPI, режим «Контроль» на другий екран.</span></div>
+      <div><b>S3 · Схема позивних</b><span>Хто на якій ролі, ротація, PDF.</span></div>
+      <div><b>S3 · ISTAR</b><span>Результати розрахунків, верифікація, зведення.</span></div>
+      <div><b>S3 · Аналітика</b><span>Огляд, результати, ролі, ККД.</span></div>
+      <div><b>S3 · Паролі</b><span>Облікові записи служб — лише за окремим дозволом.</span></div>
+      <div><b>S4 · Розміщення</b><span>Хто де розміщений, PDF.</span></div>
+      <div><b>S4 · Втрати й БК</b><span>Втрати й розхід БК: записи, звіт, Excel.</span></div>
+      <div><b>S6 · Радіообмін</b><span>Журнал виходів в ефір.</span></div>
+      <div><b>Тактична 3D-карта</b><span>Рельєф і знімок, знаки APP-6D, тимчасові знаки, лінійка, планування задачі.</span></div>
+      <div><b>Робоча карта</b><span>Ділянка з позиціями — картинкою для друку.</span></div>
     </div>
-    <ul class="feat">
-      <li><b>Драйвер-агностик</b> — FreeSWITCH-ESL з Asterisk-fallback + Signal.</li>
-      <li><b>Автономний</b> — без PostgreSQL/гейта; стан у файлах, доступ по паролю.</li>
-    </ul>
+    <div class="chips">
+      <span class="chip"><b>←</b> HR <span class="cd">шифрований файл, лише потрібні поля</span></span>
+    </div>
   </section>
 
-  <!-- Бойова підготовка -->
+  <!-- 12 БП -->
   <section class="slide">
+    <div class="eyebrow">Сервіси · підготовка</div>
     <div class="proj-head"><span class="proj-tag">БП</span><h2>Бойова підготовка</h2></div>
-    <p class="lead">Планування й облік занять, контрольні зрізи та звітність результатів БП за особовим складом.</p>
-    <div class="chips">
-      <span class="chip"><b>Облік занять</b><span class="cd">предмет · дата · інструктор · старший групи · присутні (мультиселект) · години · оцінка · тема; середня оцінка групи</span></span>
-      <span class="chip"><b>Контрольні зрізи</b><span class="cd">результат на кожного (бали / відсотки / оцінка), показник особи = середнє; експорт PNG · дашборд</span></span>
-      <span class="chip"><b>Звіти</b><span class="cd">зведення по предметах і підрозділах: занять · зрізів · учасників · зараховано; фільтр «мала відвідуваність»</span></span>
-      <span class="chip"><b>Імпорт CSV</b><span class="cd">актуальний список о/с з HR для занять</span></span>
+    <p class="lead">Облік занять і контрольних зрізів підрозділу та звіти за ними: <b>хто пропускає підготовку</b> — видно одразу.</p>
+    <div class="caps">
+      <div><b>Облік занять</b><span>Предмет, дата, хто проводив, присутні, години, оцінка.</span></div>
+      <div><b>Контрольні зрізи</b><span>Результати перевірок, зарахування, картинка зрізу, дані для табло.</span></div>
+      <div><b>Показники</b><span>Заняття, години, середня оцінка, охоплення ОС — у порівнянні з попереднім періодом.</span></div>
+      <div><b>Звіти</b><span>По підрозділах, мала відвідуваність, предмети, інтенсивність; PDF.</span></div>
+      <div><b>Активність</b><span>Останні зміни й хто зараз у сервісі.</span></div>
+      <div><b>Список ОС</b><span>З HR шифрованим файлом — без ручного переписування.</span></div>
     </div>
+    <div class="chips">
+      <span class="chip"><b>←</b> HR <span class="cd">шифрований файл: список ОС</span></span>
+    </div>
+  </section>
+
+  <!-- 13 S4 -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · S4</div>
+    <div class="proj-head"><span class="proj-tag">S4</span><h2>Логістика S4</h2></div>
+    <p class="lead">Логістичне забезпечення <b>в одній базі</b>: майно, пальне, техніка й генератори.</p>
+    <div class="caps">
+      <div><b>Залишки</b><span>Отримано, видано, залишок за службою й на дату; «Хто отримав» і «Майно особи».</span></div>
+      <div><b>Склад</b><span>Накладні отримання й передачі майна.</span></div>
+      <div><b>Видача</b><span>Майно особовому складу, здача на склад, розміри.</span></div>
+      <div><b>Транспорт</b><span>Реєстр машин: номер, паливо, норма витрати, бак.</span></div>
+      <div><b>Дорожні листи й наряди</b><span>Пробіг, заправки, використання машин.</span></div>
+      <div><b>Контроль ПММ</b><span>Стан машин і документи за місяць.</span></div>
+      <div><b>ТО техніки</b><span>Регламент по кожній машині, запчастини, проведені ТО з актами, найближче ТО.</span></div>
+      <div><b>Генератори</b><span>Реєстр, листи агрегата, мотогодини, паливо, контроль.</span></div>
+      <div><b>Особовий склад</b><span>З HR — сам, захищеним каналом.</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>←</b> HR <span class="cd">особовий склад — захищений канал</span></span>
+    </div>
+  </section>
+
+  <!-- 14 Обʼєднаний склад -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · майно</div>
+    <div class="proj-head"><span class="proj-tag">S4</span><h2>Обʼєднаний склад</h2></div>
+    <p class="lead">Облік майна складу від надходження до списання. Залишки <b>сервіс рахує сам</b>.</p>
+    <div class="caps">
+      <div><b>Залишки</b><span>«На складі» і «на руках» за категоріями; рух кожної позиції з датами.</span></div>
+      <div><b>Накладні</b><span>Надходження на склад; відкриті позиції й видача по накладній.</span></div>
+      <div><b>Витрата</b><span>Внутрішні накладні й витрата з виданого.</span></div>
+      <div><b>Звіт місяця</b><span>Скільки витрачено, ціна, сума, «Разом»; Excel.</span></div>
+      <div><b>Акт списання</b><span>Формується з витрати за місяць.</span></div>
+      <div><b>Історія змін</b><span>Хто, коли, що змінив — по кожному запису.</span></div>
+    </div>
+  </section>
+
+  <!-- 15 Облік майна (БАК) -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · майно</div>
+    <div class="proj-head"><span class="proj-tag">S4</span><h2>Облік майна (БАК)</h2></div>
+    <p class="lead">Облік майна за накладними й <b>серійними номерами</b>: що надійшло, кому видано, що втрачено і скільки лишилось.</p>
+    <div class="caps">
+      <div><b>Залишки</b><span>Прихід − видано − втрачено, з серійними номерами.</span></div>
+      <div><b>Накладні</b><span>Надходження майна; початкове наповнення з таблиці.</span></div>
+      <div><b>Видача</b><span>Кому видано майно.</span></div>
+      <div><b>Втрати</b><span>Втрачене майно з документами, PDF.</span></div>
+      <div><b>Без подвійного списання</b><span>Видане й потім втрачене рахується один раз.</span></div>
+      <div><b>Історія змін</b><span>Хто, коли, що змінив.</span></div>
+    </div>
+  </section>
+
+  <!-- 16 S5 -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · S5</div>
+    <div class="proj-head"><span class="proj-tag">S5</span><h2>Закупки та потреби</h2></div>
+    <p class="lead">Джерела фінансування служби й закупки за ними — від специфікації до накладної. Суми, витрати й залишки <b>сервіс рахує сам</b>.</p>
+    <div class="caps">
+      <div><b>Закупки</b><span>Вісім етапів від специфікації до накладної, частки кількох джерел, контроль незавершених.</span></div>
+      <div><b>Джерела коштів</b><span>Три типи джерел, планові й фактичні надходження, позиції благодійної допомоги.</span></div>
+      <div><b>Потреба</b><span>Реєстр потреб підрозділів, збіг із закупкою, закриття потреби.</span></div>
+      <div><b>Контрагенти</b><span>ОТГ, фонди, постачальники; розкладка за джерелами, картка контрагента.</span></div>
+      <div><b>Взаємодії й контакти</b><span>Дзвінки, листи, зустрічі, наступні кроки, контакти людей.</span></div>
+      <div><b>Виїзди</b><span>Призначення, «Мої виїзди» на телефоні, «Виїхав» і «Виконано», фото документів.</span></div>
+      <div><b>Календар</b><span>Кроки й виїзди по днях, прострочене.</span></div>
+      <div><b>Звіти</b><span>Текстовий звіт закупок, картинки таблиць, звіт по контрагенту.</span></div>
+      <div><b>Служби</b><span>Учасник служби бачить лише закупки своєї служби.</span></div>
+    </div>
+  </section>
+
+  <!-- 17 S6 -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · S6</div>
+    <div class="proj-head"><span class="proj-tag">S6</span><h2>Облік майна S6 і документообіг</h2></div>
+    <p class="lead">Облік отриманого, виданого й втраченого майна служби. Поруч — <b>файли служби за тим самим входом</b>.</p>
+    <div class="caps">
+      <div><b>Залишки</b><span>Що й скільки є, кому видано; PDF.</span></div>
+      <div><b>Накладна</b><span>Отримане майно з серійними номерами, PDF накладної.</span></div>
+      <div><b>Видача</b><span>Тимчасова видача й закріплення, перезакріплення.</span></div>
+      <div><b>Втрати</b><span>Втрачене й знищене майно з документами, PDF.</span></div>
+      <div><b>Записи та історія</b><span>Черга змін видачі й журнал.</span></div>
+      <div><b>Потребує уваги</b><span>Помилки в даних — одразу видно.</span></div>
+      <div><b>Наліпки й пошук</b><span>Наліпки з кодом на майно, пошук скануванням, картка майна.</span></div>
+      <div><b>Документообіг</b><span>Спільні файли й діаграми служби, доступ за роллю.</span></div>
+      <div><b>Одержувачі</b><span>Списки людей з HR шифрованим файлом.</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>←</b> HR <span class="cd">шифрований файл</span></span>
+    </div>
+  </section>
+
+  <!-- 18 Оповіщення -->
+  <section class="slide">
+    <div class="eyebrow">Сервіси · оповіщення</div>
+    <div class="proj-head"><span class="proj-tag soon">незабаром</span><h2>Оповіщення</h2></div>
+    <p class="lead">Оповіщення особового складу по чергах з повтором і контролем прибуття. Стан оповіщення — <b>живий на всіх екранах</b>.</p>
+    <div class="caps">
+      <div><b>Пульт</b><span>Контроль абонентів, сигнали й табло на одному екрані.</span></div>
+      <div><b>Абоненти</b><span>Черги, увімкнення й вимкнення, імпорт з HR.</span></div>
+      <div><b>Сигнали</b><span>Запуск по чергах із повтором, живий стан, звіт.</span></div>
+      <div><b>Канали</b><span>Месенджер, дзвінок і SMS.</span></div>
+      <div><b>Табло прибуття</b><span>Пристрої на вході відмічають тих, хто прибув.</span></div>
+      <div><b>Пароль запуску</b><span>Сигнал не запустити випадково; скидає лише адміністратор.</span></div>
+    </div>
+  </section>
+
+  <!-- 19 Sekta APP -->
+  <section class="slide">
+    <div class="eyebrow">Доступ до сервісів</div>
+    <div class="proj-head"><span class="proj-tag">APP</span><h2>Sekta APP</h2></div>
+    <p class="lead">Захищений застосунок для доступу до сервісів з комп’ютера й телефона — <b>Windows, macOS, Linux, Android</b>.</p>
     <ul class="feat">
-      <li><b>Зрізи per-record</b> — окремий запис на учасника, client_token на кожен.</li>
-      <li><b>Показник особи</b> — середнє з результатів контрольних зрізів.</li>
-      <li><b>Дашборд + PNG</b> — візуалізація результатів зрізів.</li>
-      <li><b>Аудит + сповіщення</b> — повна історія змін.</li>
+      <li><b>Усі сервіси в одному вікні</b> — без набору адрес</li>
+      <li><b>PIN і автоблокування</b> після бездіяльності</li>
+      <li><b>Дані на пристрої зашифровані</b></li>
+      <li><b>Перевірка машини</b> до входу в адміністрування</li>
+      <li><b>Захист від знімків екрана</b> (Windows)</li>
+      <li><b>Оновлення лише з підписом власника</b></li>
     </ul>
   </section>
 
-  <!-- Інженерка -->
+  <!-- 20 Безпека: архітектура машини -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">Інженерка</span><h2>Вибухові речовини та боєприпаси</h2></div>
-    <p class="lead">Облік руху інженерного майна, вибухових речовин та боєприпасів: прихід, витрата, контроль залишків.</p>
+    <div class="eyebrow">Безпека · архітектура</div>
+    <h2>Одна служба — одна захищена машина</h2>
+    <p class="lead">До сервісу не дістатись в обхід входу. Адмінка не виконує дій сама — лише просить агента машини, який робить тільки дозволений перелік дій.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 350" role="img" aria-label="Будова машини: користувач, вхідна точка, вхід, сервіс, база, адмінка, агент; обмін з іншою машиною">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="frame" x="225" y="10" width="560" height="330" rx="20"/>
+        <text class="lbl dim" x="245" y="36">МАШИНА СЛУЖБИ · ПРАЦЮЄ БЕЗ ІНТЕРНЕТУ</text>
+
+        <rect class="n" x="10" y="140" width="175" height="80" rx="14"/>
+        <text class="t" x="97" y="174" text-anchor="middle">Користувач</text><text class="s" x="97" y="198" text-anchor="middle">браузер · Sekta APP</text>
+
+        <rect class="n hub" x="250" y="135" width="150" height="90" rx="14"/>
+        <text class="t" x="325" y="172" text-anchor="middle">Вхідна</text><text class="t" x="325" y="195" text-anchor="middle">точка</text><text class="s" x="325" y="215" text-anchor="middle">перевірка входу</text>
+
+        <rect class="n" x="450" y="55" width="150" height="66" rx="14"/>
+        <text class="t" x="525" y="84" text-anchor="middle">Вхід</text><text class="s" x="525" y="106" text-anchor="middle">2-й фактор · ролі</text>
+        <rect class="n" x="450" y="148" width="150" height="66" rx="14"/>
+        <text class="t" x="525" y="177" text-anchor="middle">Сервіс</text><text class="s" x="525" y="199" text-anchor="middle">ізольований</text>
+        <rect class="n" x="450" y="241" width="150" height="66" rx="14"/>
+        <text class="t" x="525" y="270" text-anchor="middle">Адмінка</text><text class="s" x="525" y="292" text-anchor="middle">без консолі</text>
+
+        <rect class="n" x="630" y="148" width="135" height="66" rx="14"/>
+        <text class="t" x="697" y="177" text-anchor="middle">База</text><text class="s" x="697" y="199" text-anchor="middle">журнал змін</text>
+        <rect class="n" x="630" y="241" width="135" height="66" rx="14"/>
+        <text class="t" x="697" y="270" text-anchor="middle">Агент</text><text class="s" x="697" y="292" text-anchor="middle">дозволені дії</text>
+
+        <rect class="n" x="830" y="40" width="160" height="80" rx="14"/>
+        <text class="t" x="910" y="74" text-anchor="middle">Інша машина</text><text class="s" x="910" y="98" text-anchor="middle">служби</text>
+        <rect class="n" x="830" y="232" width="160" height="84" rx="14"/>
+        <text class="t" x="910" y="264" text-anchor="middle">Оновлення</text><text class="s" x="910" y="288" text-anchor="middle">підписане,</text><text class="s" x="910" y="306" text-anchor="middle">зашифроване</text>
+
+        <path class="flow" d="M185 180 L248 180" marker-end="url(#ah)"/>
+        <path class="ln" d="M400 165 L448 95" marker-end="url(#ah)"/>
+        <path class="flow" d="M400 180 L448 181" marker-end="url(#ah)"/>
+        <path class="ln" d="M400 195 L448 268" marker-end="url(#ah)"/>
+        <path class="ln" d="M600 181 L628 181" marker-end="url(#ah)"/>
+        <path class="ln" d="M600 274 L628 274" marker-end="url(#ah)"/>
+        <path class="flow" d="M830 80 L700 80 L700 128 L325 128 L325 133" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text class="lbl" x="800" y="68" text-anchor="end">захищений канал</text>
+        <path class="ln" d="M830 274 L767 274" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+    <div class="grid cols4" style="margin-top:.9rem">
+      <div class="card"><h3>Ізоляція сервісів</h3><p>Зламаний сервіс не дістане даних сусідів і не вийде за межі машини; спроби видно в адмінці.</p></div>
+      <div class="card"><h3>Без інтернету</h3><p>Усе працює в локальній мережі: без зовнішніх серверів і хмар. Машини довіряють лише сертифікатам платформи.</p></div>
+      <div class="card"><h3>Перевірені оновлення</h3><p>Лише підписаний і зашифрований файл; збій — автоматичне повернення попередньої версії.</p></div>
+      <div class="card"><h3>Резервні копії</h3><p>Перед кожним оновленням; зашифровані, відновлення з адмінки.</p></div>
+    </div>
+  </section>
+
+  <!-- 21 Ролі й доступ -->
+  <section class="slide">
+    <div class="eyebrow">Безпека · доступ</div>
+    <h2>Розмежований доступ — аж до перегляду</h2>
+    <p class="lead">Людина бачить лише ті сторінки, до яких їй дали доступ, і робить лише дозволені дії. Адміністратор машини керує людьми, але <b>даних сервісу без ролі в ньому не бачить</b>.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th></th><th>Адміністратор сервісу</th><th>Оператор</th><th>Переглядач</th><th>Без ролі в сервісі</th></tr></thead>
+        <tbody>
+          <tr><th>Бачить сторінки</th><td class="y">усі</td><td class="p">за дозволом</td><td class="p">за дозволом</td><td class="x">нічого</td></tr>
+          <tr><th>Вносить і змінює дані</th><td class="y">так</td><td class="p">за дозволом</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Видаляє, імпортує, експортує</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Завантажує звіти й файли</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Видає дозволи людям</th><td class="y">так</td><td class="x">ні</td><td class="x">ні</td><td class="x">ні</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="chips">
-      <span class="chip"><b>Накладні</b><span class="cd">прихід: дата · № · найменування · номенкл. / серійний № · категорія · к-сть · ціна · стан; CSV</span></span>
-      <span class="chip"><b>Витрата</b><span class="cd">списання: тип засобу · використання · за добу · ПІБ; залишок після списання (перевищення блокується)</span></span>
-      <span class="chip"><b>Видача</b><span class="cd">видача о/с: одержувач · підрозділ · найменування · к-сть; «зберегти і завантажити накладну» (DOCX)</span></span>
-      <span class="chip"><b>Контроль</b><span class="cd">залишки за назвою (прихід − витрата − видача), картки, місячний звіт, «Акт списання» (DOCX)</span></span>
-      <span class="chip"><b>Історія</b><span class="cd">журнал: модуль · операція · об'єкт · змінені поля · хто змінив; CSV</span></span>
+      <span class="chip"><b>▹</b> Дозвіл — на кожну сторінку окремо</span>
+      <span class="chip"><b>▹</b> Учасник служби бачить лише своє</span>
+      <span class="chip"><b>▹</b> Зміна ролі одразу знімає права на дії</span>
+      <span class="chip"><b>▹</b> Відмова в доступі — у журнал</span>
     </div>
-    <ul class="feat">
-      <li><b>Контроль залишку</b> — не дасть списати / видати більше ніж на складі.</li>
-      <li><b>Документи DOCX</b> — накладна на видачу, акт списання за місяць.</li>
-      <li><b>Розрахунок залишку</b> — агрегація прихід − витрата − видача, без бекенд-фільтрів.</li>
-      <li><b>Generic-аудит</b> — jsonb old/new + label на всі таблиці.</li>
-    </ul>
   </section>
 
-  <!-- БАК -->
+  <!-- 22 Шифрований обмін -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">БАК</span><h2>Облік майна БАК</h2></div>
-    <p class="lead">Наскрізний облік майна БАК: прихід, втрати, залишки, історія — із журналом змін.</p>
-    <div class="chips">
-      <span class="chip"><b>Накладні</b><span class="cd">прихід: № · найменування · к-сть · категорія · формуляр · номенкл. / серійний № · на балансі; фільтр «не на балансі»; імпорт / експорт CSV</span></span>
-      <span class="chip"><b>Втрати</b><span class="cd">втрачене / знищене / пошкоджене: дата · напрям · ким втрачено · ЖБД · рапорт · копія накл. · формуляр; PDF-вкладення</span></span>
-      <span class="chip"><b>Залишки</b><span class="cd">розрахунок наклад − втрати за назвою; фільтр категорій; експорт PNG · копіювати</span></span>
-      <span class="chip"><b>Історія</b><span class="cd">журнал накладних і втрат: операція · об'єкт · серійний № · хто змінив; CSV</span></span>
+    <div class="eyebrow">Безпека · обмін між службами</div>
+    <h2>Шифрований обмін між сервісами</h2>
+    <p class="lead">Мережа — не ознака довіри. Машини обмінюються лише після того, як адміністратори обох сторін <b>явно підключили одна одну</b>; кожна сторона перевіряє партнера до передачі.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Потоки між машинами: HR і Стройовка, HR до S4, Стройовка і S3">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+        <path class="flow" d="M262 75 L388 75 Q400 75 400 90 L400 108" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+        <path class="flow" d="M150 117 L150 198" marker-end="url(#ah2)"/>
+        <path class="flow" d="M612 150 L738 150" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+        <rect class="n" x="40" y="35" width="220" height="80" rx="14"/>
+        <text class="t" x="150" y="70" text-anchor="middle">HR</text><text class="s" x="150" y="94" text-anchor="middle">особовий склад</text>
+        <rect class="n" x="40" y="200" width="220" height="80" rx="14"/>
+        <text class="t" x="150" y="235" text-anchor="middle">S4</text><text class="s" x="150" y="259" text-anchor="middle">логістика</text>
+        <rect class="n" x="390" y="110" width="220" height="80" rx="14"/>
+        <text class="t" x="500" y="145" text-anchor="middle">Стройовка</text><text class="s" x="500" y="169" text-anchor="middle">події на дату</text>
+        <rect class="n" x="740" y="110" width="220" height="80" rx="14"/>
+        <text class="t" x="850" y="145" text-anchor="middle">Графік S3</text><text class="s" x="850" y="169" text-anchor="middle">статуси й наряди</text>
+        <text class="lbl" x="325" y="62" text-anchor="middle">склад · дні СБЗ</text>
+        <text class="lbl" x="164" y="163">особовий склад</text>
+        <text class="lbl" x="675" y="137" text-anchor="middle">статуси · наряди</text>
+      </svg>
     </div>
-    <ul class="feat">
-      <li><b>Кілька серійних номерів</b> — на одну позицію накладної.</li>
-      <li><b>Вкладення PDF</b> — рапорти втрат як bytea, віддача окремим ендпоінтом.</li>
-      <li><b>Захист від дублів</b> — client_token per-record + унікальність серійного.</li>
-      <li><b>Імпорт / експорт CSV</b> — зі зразком CSV для імпорту.</li>
-    </ul>
+    <div class="grid cols4" style="margin-top:.9rem">
+      <div class="card"><h3>Лише потрібні поля</h3><p>Отримувач бачить тільки те, що потрібно його службі, і лише на читання.</p></div>
+      <div class="card"><h3>Шифрування</h3><p>Дані між машинами йдуть лише зашифрованими, з перевіркою обох сторін.</p></div>
+      <div class="card"><h3>Відключення одразу</h3><p>Адміністратор будь-якої сторони відключає партнера — діє миттєво.</p></div>
+      <div class="card"><h3>Журнал з обох боків</h3><p>Хто й що забрав — у постачальника; що отримано — в отримувача.</p></div>
+    </div>
   </section>
 
-  <!-- S4 -->
+  <!-- 23 Шифрований файл -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">S4</span><h2>Логістичне забезпечення підрозділу</h2></div>
-    <p class="lead">Єдина система логістичного забезпечення: пальне, техобслуговування, генератори та господарська частина (речове майно, КЕС, продовольча служба).</p>
-    <div class="chips">
-      <span class="chip"><b>Господарська частина</b><span class="cd">речове майно, КЕС, прод. служба: склад (Рух МЦ) з фото, особовий склад із розмірами, видача (особисте / інвентарне / тимчасове), контроль по службах, здача на склад → заявка; заявка · роздавальна · накладні (DOCX), залишки XLSX</span></span>
-      <span class="chip"><b>ПММ</b><span class="cd">транспорт (ТЗ, пальне, AdBlue), дорожні листи (спідометр, розхід, заправки / мастило), наряди; відомість заміру, донесення (DOCX), залишки палива (XLSX)</span></span>
-      <span class="chip"><b>ТО</b><span class="cd">техобслуговування: машини, запчастини, суми, акти, накладні; історія</span></span>
-      <span class="chip"><b>Генератори</b><span class="cd">облік роботи (мотогодини), листи агрегата, контроль, залишки палива (XLSX)</span></span>
+    <div class="eyebrow">Безпека · експорт</div>
+    <h2>Файл, який відкриє лише довірений сервіс</h2>
+    <p class="lead">Коли машини в різних мережах, дані несе людина. Тому експорт для інших сервісів — <b>лише шифрованим файлом Sekta</b>: він зашифрований для конкретної машини-отримувача й підписаний відправником.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="HR формує шифрований файл для БП, Combat, S6, S4; пароль окремим шляхом; чужа машина файл не відкриє">
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+        <path class="flow" d="M220 150 L318 150" marker-end="url(#ah3)"/>
+        <path class="flow" d="M480 150 L560 150 L560 48 L638 48" marker-end="url(#ah3)"/>
+        <path class="flow" d="M560 150 L560 118 L638 118" marker-end="url(#ah3)"/>
+        <path class="flow" d="M560 150 L560 188 L638 188" marker-end="url(#ah3)"/>
+        <path class="flow" d="M560 150 L560 258 L638 258" marker-end="url(#ah3)"/>
+        <path class="pw" d="M120 190 L120 310 L720 310 L720 286"/>
+
+        <rect class="n hub" x="20" y="110" width="200" height="80" rx="14"/>
+        <text class="t" x="120" y="145" text-anchor="middle">HR</text><text class="s" x="120" y="169" text-anchor="middle">експорт для сервісів</text>
+
+        <rect class="n" x="320" y="95" width="160" height="110" rx="14"/>
+        <g transform="translate(375 112)"><rect class="lock" x="5" y="20" width="40" height="30" rx="5"/><path class="lock" d="M13 20v-8a12 12 0 0 1 24 0v8"/><path class="lock" d="M25 31v8"/></g>
+        <text class="lbl" x="400" y="190" text-anchor="middle">ФАЙЛ SEKTA</text>
+
+        <rect class="n" x="640" y="20" width="170" height="56" rx="12"/><text class="t" x="660" y="54">БП</text>
+        <rect class="n" x="640" y="90" width="170" height="56" rx="12"/><text class="t" x="660" y="124">Combat</text>
+        <rect class="n" x="640" y="160" width="170" height="56" rx="12"/><text class="t" x="660" y="194">S6</text>
+        <rect class="n" x="640" y="230" width="170" height="56" rx="12"/><text class="t" x="660" y="264">S4</text>
+        <text class="lbl" x="826" y="54">лише свої поля</text>
+        <text class="lbl" x="826" y="124">лише свої поля</text>
+        <text class="lbl" x="826" y="194">лише свої поля</text>
+        <text class="lbl" x="826" y="264">лише свої поля</text>
+
+        <text class="lbl red" x="400" y="40" text-anchor="middle">чужа машина — не відкриє</text>
+        <path class="cut" d="M400 93 L400 52"/>
+        <text class="lbl yel" x="420" y="300" text-anchor="middle">тимчасовий пароль — іншим шляхом</text>
+      </svg>
     </div>
-    <ul class="feat">
-      <li><b>Документи автоматично</b> — заявка, роздавальна, накладні, дорожні листи, донесення (DOCX / XLSX).</li>
-      <li><b>Здача на склад</b> — заявка + архів майна особи, контроль оприбуткування.</li>
-      <li><b>Синхронізація з HR</b> — нічне підтягування списку кадрів без дублів.</li>
-      <li><b>Контроль обліку</b> — від'ємні залишки, прострочені терміни, відсутня служба.</li>
-    </ul>
+    <div class="grid cols4" style="margin-top:.9rem">
+      <div class="card"><h3>Лише для отримувача</h3><p>Інша машина, навіть того самого сервісу, файл не розшифрує.</p></div>
+      <div class="card"><h3>Підпис відправника</h3><p>Підроблений чи змінений файл відхиляється ще до пароля.</p></div>
+      <div class="card"><h3>Строк і одноразовість</h3><p>Файл діє обмежений час, імпортується один раз, спроби пароля обмежені.</p></div>
+      <div class="card"><h3>Без слідів</h3><p>Пароль не зберігається; вміст не лягає на диск відкритим.</p></div>
+    </div>
   </section>
 
-  <!-- S5 -->
+  <!-- 24 Мінімум відкритих даних -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">S5</span><h2>Контроль закупок</h2></div>
-    <p class="lead">Планування забезпечення підрозділу: від реєстру потреб до закупівель за джерелами фінансування — з контролем виконання.</p>
-    <div class="chips">
-      <span class="chip"><b>Закупки</b><span class="cd">за джерелами (ОТГ · бандитські кошти · благодійна допомога): сума коштів · лист · сесія · угода · найменування · к-сть · специфікація · закуплено · майно в ЦСП / ППД · акт · накладна · фактична сума · залишок; фільтри актуальні / в процесі; звіт · PNG</span></span>
-      <span class="chip"><b>Потреба</b><span class="cd">реєстр заявок підрозділів: найменування · для кого · примітки</span></span>
+    <div class="eyebrow">Безпека · носії</div>
+    <h2>Відкритих даних на носіях — мінімум</h2>
+    <p class="lead">Втрачена флешка, ноутбук чи телефон не повинні означати витік. Платформа прибирає відкриті копії даних звідусіль, де вони звично з’являються.</p>
+    <div class="vs">
+      <div class="col was">
+        <h3>Звично</h3>
+        <ul>
+          <li>CSV і Excel з персональними даними — флешкою й у месенджері</li>
+          <li>Копії бази «про всяк випадок» — на будь-якому диску</li>
+          <li>Оновлення — архівом, який будь-хто розпакує й змінить</li>
+          <li>Вивантажити все може кожен, хто бачить таблицю</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col now">
+        <h3>У Sekta</h3>
+        <ul>
+          <li>Обмін між сервісами — лише шифрований канал чи файл Sekta</li>
+          <li>Резервні копії зашифровані</li>
+          <li>Оновлення підписані й зашифровані — підмінити не вийде</li>
+          <li>Звіти й файли — лише за окремим дозволом, кожне завантаження в журналі</li>
+          <li>Застосунок: дані на пристрої зашифровані, блокування PIN, захист від знімків екрана</li>
+        </ul>
+      </div>
     </div>
-    <ul class="feat">
-      <li><b>Джерела фінансування</b> — ОТГ, бандитські кошти, благодійна допомога.</li>
-      <li><b>Контроль виконання</b> — виділено → закуплено → залишок; статуси майна (ЦСП / ППД / акт).</li>
-      <li><b>Звіт + PNG</b> — вивантаження стану закупок.</li>
-      <li><b>Аудит + сповіщення</b> — хто/коли/звідки, дзвіночок останніх змін.</li>
-    </ul>
   </section>
 
-  <!-- S6 -->
+  <!-- 25 Журнали -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">S6</span><h2>Облік майна S6</h2></div>
-    <p class="lead">Наскрізний цикл руху майна підрозділу з журналом змін і контролем помилок обліку.</p>
-    <div class="chips">
-      <span class="chip"><b>Накладні</b><span class="cd">прихід: № · найменування · к-сть · категорія · номенкл. / серійний № · вартість · комплектація · на балансі; кілька серійних, імпорт / експорт CSV</span></span>
-      <span class="chip"><b>Видача</b><span class="cd">видача о/с: кому видано · підрозділ · к-сть; режими тимчасова / закріплення / перезакріпити; CSV</span></span>
-      <span class="chip"><b>Втрати</b><span class="cd">втрачене / знищене: дата · напрям · ким втрачено · ЖБД · рапорт; PDF-вкладення; CSV</span></span>
-      <span class="chip"><b>Залишки</b><span class="cd">розрахунок наклад − видача − втрати за назвою; PNG · PNG×підрозділ · копіювати</span></span>
-      <span class="chip"><b>Записи / Історія</b><span class="cd">черга змін + журнал: операція · об'єкт · серійний № · хто змінив; CSV</span></span>
-      <span class="chip"><b>Помилки</b><span class="cd">контроль обліку: мінусовий залишок, видано без приходу, дублі номенклатури</span></span>
+    <div class="eyebrow">Безпека · контроль</div>
+    <h2>Кожна дія залишає слід</h2>
+    <p class="lead">Журнали лише доповнюються: змінити чи видалити запис не може ніхто, включно з адміністратором. Цілісність журналу перевіряється.</p>
+    <div class="grid cols3">
+      <div class="card"><svg class="ic"><use href="#i-log"/></svg><h3>Зміни даних</h3><p>Хто, коли, з якої адреси — і значення «було → стало» по кожному полю.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-key"/></svg><h3>Входи й відмови</h3><p>Вдалі й невдалі входи, блокування, спроби відкрити заборонене.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-file"/></svg><h3>Завантаження й експорт</h3><p>Хто й що вивантажив, кому сформовано шифрований файл.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Дії адміністраторів</h3><p>Користувачі, ролі, дозволи, налаштування — окремим журналом.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-sig"/></svg><h3>Дії на машині</h3><p>Оновлення, відкати, резервні копії, обмін — журнал агента.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-eye"/></svg><h3>«Потребує уваги»</h3><p>Підозрілі події й збої — на першому екрані адмінки.</p></div>
     </div>
-    <ul class="feat">
-      <li><b>Захист від дублів</b> у 2 шари — форм-токен на фронті + унікальний ключ у БД.</li>
-      <li><b>Тимчасова видача / закріплення</b> — режими передачі майна о/с.</li>
-      <li><b>Вкладення PDF</b> — рапорти втрат окремим ендпоінтом.</li>
-      <li><b>Помилки обліку</b> — мінусовий залишок, видано без приходу, дублі номенклатури.</li>
-    </ul>
   </section>
 
-  <!-- Combat -->
+  <!-- 26 Загроза → захист -->
   <section class="slide">
-    <div class="proj-head"><span class="proj-tag">Combat</span><h2>Планування і аналітика СБЗ</h2></div>
-    <p class="lead">Оперативне управління службово-бойовою діяльністю: від ротації о/с до аналітики роботи екіпажів.</p>
-    <div class="chips">
-      <span class="chip"><b>База ТГр</b><span class="cd">о/с тактичних груп: позивний · район · роль · озброєння · статус · поранення; заходи, відрядження, вихід / повернення</span></span>
-      <span class="chip"><b>Бойове чергування (ОКП)</b><span class="cd">конструктор: тактичний знак APP-6D · координати MGRS · екіпаж · старший · заступання / зміна · техніка · супровід · заплановані заходи; + втрати, + розхід БК</span></span>
-      <span class="chip"><b>Результати роботи</b><span class="cd">дата · екіпаж · пілот · втрати о/с · БПЛА · втрати техніки · укриття · спецзасоби; розпізнавання тексту звіту → авто-заповнення</span></span>
-      <span class="chip"><b>Доповідь · Звіт</b><span class="cd">автозведена доповідь з усіх записів; DOCX-звіт ОКП за обраний період</span></span>
-      <span class="chip"><b>БК · Втрати (S4)</b><span class="cd">боєкомплект (найменування · к-сть · умова); втрати наші (стан · служба · категорія О/С); CSV</span></span>
-      <span class="chip"><b>KPI · Charts</b><span class="cd">показники ОКП (місяць · результат); діаграми втрат БПЛА по типах дронів і категоріях</span></span>
-      <span class="chip"><b>Схема · Пілоти</b><span class="cd">позивні + телефони + техніка ТГр (PDF); таблиця пілотів</span></span>
-      <span class="chip"><b>Карта · Виплати</b><span class="cd">Maps: райони, тактичні знаки, заплановані / чергові, ZIP; виплати (періоди перебування, к-сть днів, DOCX)</span></span>
+    <div class="eyebrow">Безпека · сценарії</div>
+    <h2>Що буде, якщо…</h2>
+    <p class="lead">Типові ситуації в підрозділі — і що саме не дасть їм стати витоком чи втратою даних.</p>
+    <div class="matrix-wrap">
+      <table class="matrix tz">
+        <thead><tr><th>Загроза</th><th>Що спрацює</th></tr></thead>
+        <tbody>
+          <tr><th>Загубили флешку з експортом</th><td>Файл зашифрований для однієї машини-отримувача: без неї й окремого пароля не відкрити, а строк дії файла минає.</td></tr>
+          <tr><th>Підглянули чи вкрали пароль</th><td>Без другого фактора не ввійти; підбір блокується, кожна спроба — у журналі.</td></tr>
+          <tr><th>Вкрали ноутбук чи телефон оператора</th><td>Застосунок закритий PIN, дані на пристрої зашифровані; неактивний сеанс завершується; адміністратор блокує обліковий запис.</td></tr>
+          <tr><th>Людина перейшла в іншу службу чи звільнилась</th><td>Зміна ролі чи зняття доступу одразу забирає права на дії — без ручного прибирання дозволів.</td></tr>
+          <tr><th>Хтось вивантажує дані «про запас»</th><td>Звіти й файли — лише за окремим дозволом; кожне завантаження — у журналі з автором.</td></tr>
+          <tr><th>Зламали один сервіс</th><td>Сервіси ізольовано: дані сусідніх служб недоступні, вийти за межі машини не вийде, спроби видно в адмінці.</td></tr>
+          <tr><th>Чужий пристрій у мережі просить дані</th><td>Обмін — лише з машинами, які адміністратори явно підключили; мережа сама по собі доступу не дає.</td></tr>
+          <tr><th>Підмінили файл оновлення</th><td>Встановлюється лише підписаний файл; збій після встановлення — автоматичне повернення попередньої версії.</td></tr>
+          <tr><th>Хочуть приховати власну зміну</th><td>Журнал лише доповнюється: «хто, коли, звідки, було → стало» не змінити й не видалити.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- Безпека / комплаєнс -->
+  <!-- 27 Відповідність -->
   <section class="slide">
-    <div class="eyebrow">Безпека · комплаєнс</div>
-    <h2>Відповідність нормам безпеки</h2>
-    <p class="lead">Система <b style="color:var(--text-dim)">sekta-update</b> реалізує базові профілі безпеки <b style="color:var(--text-dim)">НАД № 409</b> (відкрита/конфіденційна) та <b style="color:var(--text-dim)">№ 419</b> (службова інформація; включає 409). Mapping — НД ТЗІ 3.6-006-24 / NIST 800-53. Технічну частину базових профілів фактично завершено.</p>
-    <div class="grid cols3" style="margin-top:1.3rem">
-      <div class="card"><h3>Багатофакторність</h3><p>IA-2 — TOTP + FIDO, стійкість до відтворення. Блокування спроб (AC-7).</p></div>
-      <div class="card"><h3>Аудит append-only</h3><p>AU-9 — журнал захищено від підробки: non-superuser роль, SECURITY DEFINER, REVOKE mutate.</p></div>
-      <div class="card"><h3>Журнал змін «хто/коли/звідки»</h3><p>AU-3/6/7 — автор + IP у кожному записі; UI перегляду/фільтр/diff/CSV.</p></div>
-      <div class="card"><h3>Паролі та крипто</h3><p>IA-5 — ≥12 символів, scrypt; TLS 1.2/1.3 + AEAD (SC-8/13); дампи at-rest AES-256-GCM.</p></div>
-      <div class="card"><h3>Периметр і сесії</h3><p>SC-7 firewall «заборонити все»; idle-таймаут 15 хв (SC-10/AC-11), припинення сеансу (AC-12).</p></div>
-      <div class="card"><h3>Кероване зберігання</h3><p>AU-11 — ротація/архівація логів і записів аудиту БД (строк 3 роки, з архівацією).</p></div>
+    <div class="eyebrow">Відповідність</div>
+    <h2>Відповідність вимогам захисту інформації</h2>
+    <p class="lead">Платформа реалізує технічну частину базових профілів захищеності <b>НАД № 409</b> (відкрита й конфіденційна інформація) і <b>НАД № 419</b> (службова інформація).</p>
+    <div class="grid cols3">
+      <div class="card"><h3>Ідентифікація</h3><p>Багатофакторний вхід, стійкі паролі, блокування підбору, завершення неактивних сеансів.</p></div>
+      <div class="card"><h3>Керування доступом</h3><p>Найменші права, розмежування ролей, окремі дозволи на дії й перегляд.</p></div>
+      <div class="card"><h3>Реєстрація подій</h3><p>Захищені журнали з автором і адресою, перегляд і вивантаження, архівація.</p></div>
+      <div class="card"><h3>Захист каналів</h3><p>Шифрування всього трафіку й обміну між машинами.</p></div>
+      <div class="card"><h3>Цілісність</h3><p>Підписані оновлення, контроль цілісності журналів, автоматичний відкат.</p></div>
+      <div class="card"><h3>Захист даних у спокої</h3><p>Зашифровані резервні копії й файли обміну.</p></div>
     </div>
-    <p class="sub" style="margin-top:1.1rem;font-family:var(--mono)">Доповідь про виконані заходи безпеки · станом на 08.07.2026 · релізи v1.2.2 → v1.3.15</p>
   </section>
 
-  <!-- Закриття -->
+  <!-- 28 Закриття -->
   <section class="slide title-wrap">
-    <svg class="mark" viewBox="0 0 100 122" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <svg class="mark" viewBox="0 0 100 122" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M50 14 L50 104"/><path d="M25 44 L25 86"/><path d="M75 44 L75 86"/><path d="M16 86 L84 86"/>
       <path d="M43 25 L50 14 L57 25"/><path d="M19 53 L25 44 L31 53"/><path d="M69 53 L75 44 L81 53"/><path d="M43 98 L50 111 L57 98"/>
     </svg>
-    <h1 style="font-size:clamp(2rem,6vw,3.8rem)">Один підрозділ —<br>одна система обліку.</h1>
+    <h1 style="font-size:clamp(2rem,6vw,3.8rem)">Одна S-структура —<br>одна захищена платформа.</h1>
     <div class="rule"></div>
-    <p class="lead">Sekta замінює десятки таблиць і папок єдиною цифровою екосистемою: швидко, під контролем, із повною історією.</p>
-    <p class="sub" style="margin-top:1.6rem;font-family:var(--mono)">SEKTA · by Sokol</p>
+    <p class="lead">Sekta об’єднує служби підрозділу в єдину систему обробки інформації: дані вносяться один раз, доступні лише тим, кому потрібні, і не лишаються відкритими на носіях.</p>
+    <p class="sub" style="margin-top:1.6rem;font-family:var(--mono)">SEKTA 2.0</p>
   </section>
 
 </div>
@@ -509,52 +983,6 @@
     go(i+(e.clientX>innerWidth*0.5?1:-1));
   });
   go(0);
-})();
-
-// ── Topo contour background (from sekta-app portal) ──
-(function(){
-  const cv=document.getElementById('topo');const cx=cv.getContext('2d');
-  const base=Array.from({length:256},(_,i)=>i);let seed=12345;
-  const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/0x100000000;};
-  for(let i=255;i>0;i--){const j=Math.floor(rng()*(i+1));[base[i],base[j]]=[base[j],base[i]];}
-  const P=[...base,...base];
-  const fade=t=>t*t*t*(t*(t*6-15)+10);const lerp=(a,b,t)=>a+t*(b-a);
-  const grad=(h,x,y)=>{const v=h&3,u=v<2?x:y,w=v<2?y:x;return((h&1)?-u:u)+((h&2)?-w:w);};
-  function noise(xi,yi){const X=Math.floor(xi)&255,Y=Math.floor(yi)&255;const xf=xi-Math.floor(xi),yf=yi-Math.floor(yi);
-    const u=fade(xf),v=fade(yf),a=P[X]+Y,b=P[X+1]+Y;
-    return lerp(lerp(grad(P[a],xf,yf),grad(P[b],xf-1,yf),u),lerp(grad(P[a+1],xf,yf-1),grad(P[b+1],xf-1,yf-1),u),v);}
-  function fbm(x,y){let v=0,a=1,f=1,m=0;for(let i=0;i<3;i++){v+=a*noise(x*f+22.8,y*f+15.1);m+=a;a*=0.45;f*=1.7;}return v/m;}
-  function elev(nx,ny){return Math.max(0,Math.min(1,(fbm(nx,ny)+0.8)/1.2));}
-  function draw(){
-    // розмір беремо з самого canvas (він 100dvh/100vw) — покриває весь екран навіть коли ховається адрес-бар
-    const W=cv.clientWidth||window.innerWidth,H=cv.clientHeight||window.innerHeight;cv.width=W;cv.height=H;
-    cx.fillStyle='#12160F';cx.fillRect(0,0,W,H);
-    const gx=120,gy=Math.max(160,Math.round(H/W*gx));
-    const g=new Float32Array((gx+1)*(gy+1));
-    for(let j=0;j<=gy;j++)for(let i=0;i<=gx;i++)g[j*(gx+1)+i]=elev(i/gx,j/gy);
-    const cw=W/gx,ch=H/gy;
-    for(let l=1;l<22;l++){const t=l/22,isI=l%5===0;cx.beginPath();
-      cx.strokeStyle=`rgba(175,203,78,${isI?.34:.16})`;cx.lineWidth=isI?1.4:.85;
-      for(let j=0;j<gy;j++){for(let i=0;i<gx;i++){
-        const v00=g[j*(gx+1)+i],v10=g[j*(gx+1)+i+1],v01=g[(j+1)*(gx+1)+i],v11=g[(j+1)*(gx+1)+i+1];
-        const x=i*cw,y=j*ch,lr=(a,b)=>b===a?0:(t-a)/(b-a),pts=[];
-        if((v00>t)!==(v10>t))pts.push([x+lr(v00,v10)*cw,y]);
-        if((v10>t)!==(v11>t))pts.push([x+cw,y+lr(v10,v11)*ch]);
-        if((v01>t)!==(v11>t))pts.push([x+lr(v01,v11)*cw,y+ch]);
-        if((v00>t)!==(v01>t))pts.push([x,y+lr(v00,v01)*ch]);
-        if(pts.length>=2){cx.moveTo(pts[0][0],pts[0][1]);cx.lineTo(pts[1][0],pts[1][1]);}
-        if(pts.length===4){cx.moveTo(pts[2][0],pts[2][1]);cx.lineTo(pts[3][0],pts[3][1]);}
-      }}cx.stroke();}
-    cx.setLineDash([2,10]);cx.strokeStyle='rgba(175,203,78,0.07)';cx.lineWidth=0.5;
-    for(let n=1;n<=3;n++){cx.beginPath();cx.moveTo(W*n/4,0);cx.lineTo(W*n/4,H);cx.stroke();
-      cx.beginPath();cx.moveTo(0,H*n/4);cx.lineTo(W,H*n/4);cx.stroke();}
-    cx.setLineDash([]);
-  }
-  const redraw=()=>{clearTimeout(window._t);window._t=setTimeout(draw,150);};
-  draw();
-  window.addEventListener('resize',redraw);
-  window.addEventListener('orientationchange',redraw);
-  if(window.visualViewport) window.visualViewport.addEventListener('resize',redraw);
 })();
 </script>
 </body>
