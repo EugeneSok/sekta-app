@@ -44,7 +44,6 @@
   .lead{color:var(--text-dim);font-size:clamp(1rem,1.5vw,1.2rem);max-width:66ch;line-height:1.55}
   .lead b{color:var(--text);font-weight:600}
   .sub{color:var(--text-muted);font-size:.88rem;margin-top:.3rem}
-  .note{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--text-subtle);margin-top:1.1rem}
 
   /* Title */
   .title-wrap{align-items:flex-start}
@@ -177,7 +176,8 @@
 
   /* невисокі екрани (ноутбук 1366×768): слайд гортається, а не обрізається */
   @media(max-height:820px) and (min-width:761px){
-    .slide{justify-content:flex-start;overflow-y:auto;padding:9vh 8vw 64px}
+    .slide{justify-content:flex-start;overflow-y:auto;padding:6vh 8vw 52px}
+    .diagram{max-width:900px;margin-top:1rem}
   }
 
   @media(max-width:1100px) and (min-width:761px){
@@ -248,20 +248,14 @@
 <!-- Значки (лінійні, колір — currentColor) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></g></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></g></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-log" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/></g></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></g></symbol>
     <symbol id="i-sig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
     <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M14 17.5h-4a3 3 0 0 1-3-3V10"/></g></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><rect x="9" y="13" width="6" height="5" rx="1"/><path d="M10.5 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></g></symbol>
-    <symbol id="i-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/><path d="M3 3l18 18"/></g></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></g></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
-    <symbol id="i-wall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></g></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
   </defs>
 </svg>
 
@@ -319,7 +313,7 @@
   <section class="slide">
     <div class="eyebrow">Мета</div>
     <h2>S-структура як єдине ціле</h2>
-    <p class="lead">Кожна служба працює у своєму сервісі, але всі вони — частини однієї платформи: спільний вхід, однакові правила доступу, спільні дані про людей і майно, один журнал подій.</p>
+    <p class="lead">Кожна служба працює у своєму сервісі, але всі вони — частини однієї платформи: спільний вхід, однакові правила доступу, спільні дані про людей, один журнал подій.</p>
     <div class="diagram">
       <svg viewBox="0 0 1000 430" role="img" aria-label="Служби S1, S3, S4, S5, S6, бойова підготовка й оповіщення навколо єдиної платформи Sekta">
         <g>
@@ -352,28 +346,7 @@
     </div>
   </section>
 
-  <!-- 4 Що дає єдина платформа -->
-  <section class="slide">
-    <div class="eyebrow">Єдина платформа</div>
-    <h2>Один стандарт для всіх служб</h2>
-    <p class="lead">Сервіси побудовано однаково: той самий вхід, той самий вигляд, ті самі ролі, той самий спосіб оновлення. Навчився працювати в одному — працюєш у всіх.</p>
-    <div class="grid cols3">
-      <div class="card"><svg class="ic"><use href="#i-key"/></svg><h3>Один вхід</h3><p>Пароль і другий фактор — однаково в кожному сервісі. Без входу до сервісу не дістатись.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Однакові ролі</h3><p>Адміністратор, оператор, переглядач — однаково в кожному сервісі, дозволи — до сторінки й дії.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-net"/></svg><h3>Дані вносяться один раз</h3><p>Особовий склад веде HR — інші служби отримують лише потрібні їм поля, без повторного введення.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-log"/></svg><h3>Одна історія</h3><p>Кожна зміна — з автором, часом, адресою і значеннями «було → стало».</p></div>
-      <div class="card"><svg class="ic"><use href="#i-up"/></svg><h3>Одна адмінка</h3><p>Користувачі, ролі, оновлення, резервні копії, обмін між машинами — з браузера, без консолі.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-eye"/></svg><h3>Живі дані</h3><p>Внесене одним оператором одразу з’являється на екранах інших — без оновлення сторінки.</p></div>
-    </div>
-    <div class="kpis">
-      <div class="kpi"><b>11</b><span>сервісів служб</span></div>
-      <div class="kpi"><b>1</b><span>стандарт ролей і доступу</span></div>
-      <div class="kpi"><b>0</b><span>відкритих файлів обміну</span></div>
-      <div class="kpi"><b>100%</b><span>змін у журналі</span></div>
-    </div>
-  </section>
-
-  <!-- Дані — один раз -->
+  <!-- 4 Дані — один раз -->
   <section class="slide">
     <div class="eyebrow">Єдина платформа · дані</div>
     <h2>Вносиш один раз — працює всюди</h2>
@@ -414,7 +387,28 @@
     </div>
   </section>
 
-  <!-- 5 Сервіси — огляд -->
+  <!-- 5 Один стандарт -->
+  <section class="slide">
+    <div class="eyebrow">Єдина платформа</div>
+    <h2>Один стандарт для всіх служб</h2>
+    <p class="lead">Сервіси побудовано однаково: той самий вхід, той самий вигляд, ті самі ролі, той самий спосіб оновлення. Навчився працювати в одному — працюєш у всіх.</p>
+    <div class="grid cols3">
+      <div class="card"><svg class="ic"><use href="#i-eye"/></svg><h3>Однаковий вигляд</h3><p>Ті самі таблиці, фільтри, форми й кнопки в кожному сервісі — перейти в іншу службу легко.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Однакові ролі</h3><p>Адміністратор, оператор, переглядач — однаково в кожному сервісі.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-net"/></svg><h3>Живі дані</h3><p>Внесене одним оператором одразу з’являється на екранах інших — без оновлення сторінки.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-log"/></svg><h3>Посібник у кожному сервісі</h3><p>Інструкція для оператора й адміністратора — прямо в сервісі, з PDF.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-key"/></svg><h3>Одна адмінка</h3><p>Користувачі, ролі, обмін між машинами, резервні копії — з браузера, без консолі.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-up"/></svg><h3>Оновлення одним файлом</h3><p>Нова версія ставиться з адмінки — однаково для кожного сервісу.</p></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>11</b><span>сервісів служб</span></div>
+      <div class="kpi"><b>1</b><span>стандарт ролей і доступу</span></div>
+      <div class="kpi"><b>0</b><span>відкритих файлів обміну</span></div>
+      <div class="kpi"><b>100%</b><span>змін у журналі</span></div>
+    </div>
+  </section>
+
+  <!-- 6 Сервіси — огляд -->
   <section class="slide">
     <div class="eyebrow">Сервіси платформи</div>
     <h2>Кожна служба — свій сервіс</h2>
@@ -434,7 +428,7 @@
     </div>
   </section>
 
-  <!-- 6 HR -->
+  <!-- 7 HR -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S1</div>
     <div class="proj-head"><span class="proj-tag">S1</span><h2>Особовий склад (HR)</h2></div>
@@ -454,7 +448,7 @@
     </div>
   </section>
 
-  <!-- 7 Стройовка -->
+  <!-- 8 Стройовка -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S1</div>
     <div class="proj-head"><span class="proj-tag">S1</span><h2>Стройовка</h2></div>
@@ -474,7 +468,7 @@
     </div>
   </section>
 
-  <!-- 8 S3 -->
+  <!-- 9 S3 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S3</div>
     <div class="proj-head"><span class="proj-tag">S3</span><h2>Графік S3</h2></div>
@@ -493,7 +487,7 @@
     </div>
   </section>
 
-  <!-- 9 Combat -->
+  <!-- 10 Combat -->
   <section class="slide">
     <div class="eyebrow">Сервіси · бойова робота</div>
     <div class="proj-head"><span class="proj-tag">S1–S6</span><h2>Combat</h2></div>
@@ -511,7 +505,7 @@
     </div>
   </section>
 
-  <!-- 10 БП -->
+  <!-- 11 БП -->
   <section class="slide">
     <div class="eyebrow">Сервіси · підготовка</div>
     <div class="proj-head"><span class="proj-tag">БП</span><h2>Бойова підготовка</h2></div>
@@ -527,7 +521,7 @@
     </div>
   </section>
 
-  <!-- 11 S4 -->
+  <!-- 12 S4 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S4</div>
     <div class="proj-head"><span class="proj-tag">S4</span><h2>Логістика S4</h2></div>
@@ -544,7 +538,7 @@
     </div>
   </section>
 
-  <!-- 12 Склад і БАК -->
+  <!-- 13 Склад і БАК -->
   <section class="slide">
     <div class="eyebrow">Сервіси · майно</div>
     <h2>Обʼєднаний склад і Облік майна</h2>
@@ -561,7 +555,7 @@
     </div>
   </section>
 
-  <!-- 13 S5 -->
+  <!-- 14 S5 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S5</div>
     <div class="proj-head"><span class="proj-tag">S5</span><h2>Закупки та потреби</h2></div>
@@ -575,7 +569,7 @@
     </ul>
   </section>
 
-  <!-- 14 S6 -->
+  <!-- 15 S6 -->
   <section class="slide">
     <div class="eyebrow">Сервіси · S6</div>
     <div class="proj-head"><span class="proj-tag">S6</span><h2>Облік майна S6 і документообіг</h2></div>
@@ -591,7 +585,7 @@
     </div>
   </section>
 
-  <!-- 15 Оповіщення -->
+  <!-- 16 Оповіщення -->
   <section class="slide">
     <div class="eyebrow">Сервіси · оповіщення</div>
     <div class="proj-head"><span class="proj-tag soon">незабаром</span><h2>Оповіщення</h2></div>
@@ -605,24 +599,22 @@
     </ul>
   </section>
 
-  <!-- 16 Безпека — огляд -->
+  <!-- 17 Sekta APP -->
   <section class="slide">
-    <div class="eyebrow">Безпека</div>
-    <h2>Захист на кожному рівні</h2>
-    <p class="lead">Безпека закладена в архітектуру, а не додана зверху. Кожен рівень захищає навіть тоді, коли попередній уже подолано.</p>
-    <div class="grid cols4">
-      <div class="card"><svg class="ic"><use href="#i-key"/></svg><h3>Вхід</h3><p>Пароль + другий фактор, апаратні ключі. Спроби підбору блокуються.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Ролі й дозволи</h3><p>Доступ до кожної сторінки й дії — навіть до перегляду.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-wall"/></svg><h3>Ізоляція</h3><p>Сервіси відокремлено один від одного й від мережі.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-net"/></svg><h3>Обмін між службами</h3><p>Лише шифрованим каналом між підключеними машинами.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-file"/></svg><h3>Шифрований файл</h3><p>Експорт, який відкриє лише довірений сервіс-отримувач.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-log"/></svg><h3>Журнали</h3><p>Хто, коли, звідки, що змінив. Журнал лише доповнюється.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-sig"/></svg><h3>Оновлення</h3><p>Лише підписаним і зашифрованим файлом, з відкатом.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-db"/></svg><h3>Резервні копії</h3><p>Шифруються; відновлення — з адмінки.</p></div>
-    </div>
+    <div class="eyebrow">Доступ до сервісів</div>
+    <div class="proj-head"><span class="proj-tag">APP</span><h2>Sekta APP</h2></div>
+    <p class="lead">Захищений застосунок для доступу до сервісів з комп’ютера й телефона — <b>Windows, macOS, Linux, Android</b>.</p>
+    <ul class="feat">
+      <li><b>Усі сервіси в одному вікні</b> — без набору адрес</li>
+      <li><b>PIN і автоблокування</b> після бездіяльності</li>
+      <li><b>Дані на пристрої зашифровані</b></li>
+      <li><b>Перевірка машини</b> до входу в адміністрування</li>
+      <li><b>Захист від знімків екрана</b> (Windows)</li>
+      <li><b>Оновлення лише з підписом власника</b></li>
+    </ul>
   </section>
 
-  <!-- 17 Архітектура машини -->
+  <!-- 18 Безпека: архітектура машини -->
   <section class="slide">
     <div class="eyebrow">Безпека · архітектура</div>
     <h2>Одна служба — одна захищена машина</h2>
@@ -667,9 +659,40 @@
         <path class="ln" d="M830 274 L767 274" marker-end="url(#ah)"/>
       </svg>
     </div>
+    <div class="grid cols4" style="margin-top:.9rem">
+      <div class="card"><h3>Ізоляція сервісів</h3><p>Зламаний сервіс не дістане даних сусідів і не вийде за межі машини; спроби видно в адмінці.</p></div>
+      <div class="card"><h3>Без інтернету</h3><p>Усе працює в локальній мережі: без зовнішніх серверів і хмар. Машини довіряють лише сертифікатам платформи.</p></div>
+      <div class="card"><h3>Перевірені оновлення</h3><p>Лише підписаний і зашифрований файл; збій — автоматичне повернення попередньої версії.</p></div>
+      <div class="card"><h3>Резервні копії</h3><p>Перед кожним оновленням; зашифровані, відновлення з адмінки.</p></div>
+    </div>
   </section>
 
-  <!-- 18 Шифрований обмін -->
+  <!-- 19 Ролі й доступ -->
+  <section class="slide">
+    <div class="eyebrow">Безпека · доступ</div>
+    <h2>Розмежований доступ — аж до перегляду</h2>
+    <p class="lead">Людина бачить лише ті сторінки, до яких їй дали доступ, і робить лише дозволені дії. Адміністратор машини керує людьми, але <b>даних сервісу без ролі в ньому не бачить</b>.</p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th></th><th>Адміністратор сервісу</th><th>Оператор</th><th>Переглядач</th><th>Без ролі в сервісі</th></tr></thead>
+        <tbody>
+          <tr><th>Бачить сторінки</th><td class="y">усі</td><td class="p">за дозволом</td><td class="p">за дозволом</td><td class="x">нічого</td></tr>
+          <tr><th>Вносить і змінює дані</th><td class="y">так</td><td class="p">за дозволом</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Видаляє, імпортує, експортує</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Завантажує звіти й файли</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
+          <tr><th>Видає дозволи людям</th><td class="y">так</td><td class="x">ні</td><td class="x">ні</td><td class="x">ні</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>▹</b> Дозвіл — на кожну сторінку окремо</span>
+      <span class="chip"><b>▹</b> Учасник служби бачить лише своє</span>
+      <span class="chip"><b>▹</b> Зміна ролі одразу знімає права на дії</span>
+      <span class="chip"><b>▹</b> Відмова в доступі — у журнал</span>
+    </div>
+  </section>
+
+  <!-- 20 Шифрований обмін -->
   <section class="slide">
     <div class="eyebrow">Безпека · обмін між службами</div>
     <h2>Шифрований обмін між сервісами</h2>
@@ -701,7 +724,7 @@
     </div>
   </section>
 
-  <!-- 19 Шифрований файл -->
+  <!-- 21 Шифрований файл -->
   <section class="slide">
     <div class="eyebrow">Безпека · експорт</div>
     <h2>Файл, який відкриє лише довірений сервіс</h2>
@@ -745,7 +768,7 @@
     </div>
   </section>
 
-  <!-- 20 Мінімум відкритих даних -->
+  <!-- 22 Мінімум відкритих даних -->
   <section class="slide">
     <div class="eyebrow">Безпека · носії</div>
     <h2>Відкритих даних на носіях — мінімум</h2>
@@ -774,32 +797,7 @@
     </div>
   </section>
 
-  <!-- 21 Ролі -->
-  <section class="slide">
-    <div class="eyebrow">Безпека · доступ</div>
-    <h2>Розмежований доступ — аж до перегляду</h2>
-    <p class="lead">Людина бачить лише ті сторінки, до яких їй дали доступ, і робить лише дозволені дії. Адміністратор машини керує людьми, але <b>даних сервісу без ролі в ньому не бачить</b>.</p>
-    <div class="matrix-wrap">
-      <table class="matrix">
-        <thead><tr><th></th><th>Адміністратор сервісу</th><th>Оператор</th><th>Переглядач</th><th>Без ролі в сервісі</th></tr></thead>
-        <tbody>
-          <tr><th>Бачить сторінки</th><td class="y">усі</td><td class="p">за дозволом</td><td class="p">за дозволом</td><td class="x">нічого</td></tr>
-          <tr><th>Вносить і змінює дані</th><td class="y">так</td><td class="p">за дозволом</td><td class="x">ніколи</td><td class="x">ні</td></tr>
-          <tr><th>Видаляє, імпортує, експортує</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
-          <tr><th>Завантажує звіти й файли</th><td class="y">так</td><td class="p">окремий дозвіл</td><td class="x">ніколи</td><td class="x">ні</td></tr>
-          <tr><th>Видає дозволи людям</th><td class="y">так</td><td class="x">ні</td><td class="x">ні</td><td class="x">ні</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="chips">
-      <span class="chip"><b>▹</b> Дозвіл — на кожну сторінку окремо</span>
-      <span class="chip"><b>▹</b> Учасник служби бачить лише своє</span>
-      <span class="chip"><b>▹</b> Зміна ролі одразу знімає права на дії</span>
-      <span class="chip"><b>▹</b> Відмова в доступі — у журнал</span>
-    </div>
-  </section>
-
-  <!-- 22 Аудит -->
+  <!-- 23 Журнали -->
   <section class="slide">
     <div class="eyebrow">Безпека · контроль</div>
     <h2>Кожна дія залишає слід</h2>
@@ -814,21 +812,7 @@
     </div>
   </section>
 
-  <!-- 23 Захищена машина -->
-  <section class="slide">
-    <div class="eyebrow">Безпека · експлуатація</div>
-    <h2>Захищена в роботі, не лише на старті</h2>
-    <div class="grid cols3">
-      <div class="card"><svg class="ic"><use href="#i-off"/></svg><h3>Без інтернету</h3><p>Усе працює в локальній мережі: без зовнішніх серверів, хмар і сторонніх бібліотек з мережі.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-wall"/></svg><h3>Ізоляція сервісів</h3><p>Зламаний сервіс не дістане даних сусідів і не вийде за межі машини; спроби видно в адмінці.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-sig"/></svg><h3>Перевірені оновлення</h3><p>Ставиться лише підписаний і зашифрований файл; збій — автоматичне повернення попередньої версії.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-db"/></svg><h3>Резервні копії</h3><p>Перед кожним оновленням; зашифровані, відновлення з адмінки.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-lock"/></svg><h3>Свій центр сертифікації</h3><p>Машини довіряють лише сертифікатам платформи; ключі кореня — поза мережею.</p></div>
-      <div class="card"><svg class="ic"><use href="#i-users"/></svg><h3>Без консолі</h3><p>Адміністратор служби працює лише в адмінці — менше ручних дій, менше помилок.</p></div>
-    </div>
-  </section>
-
-  <!-- Загроза → захист -->
+  <!-- 24 Загроза → захист -->
   <section class="slide">
     <div class="eyebrow">Безпека · сценарії</div>
     <h2>Що буде, якщо…</h2>
@@ -849,21 +833,6 @@
         </tbody>
       </table>
     </div>
-  </section>
-
-  <!-- 24 Sekta APP -->
-  <section class="slide">
-    <div class="eyebrow">Клієнт</div>
-    <div class="proj-head"><span class="proj-tag">APP</span><h2>Sekta APP</h2></div>
-    <p class="lead">Захищений застосунок для доступу до сервісів з комп’ютера й телефона — <b>Windows, macOS, Linux, Android</b>.</p>
-    <ul class="feat">
-      <li><b>Усі сервіси в одному вікні</b> — без набору адрес</li>
-      <li><b>PIN і автоблокування</b> після бездіяльності</li>
-      <li><b>Дані на пристрої зашифровані</b></li>
-      <li><b>Перевірка машини</b> до входу в адміністрування</li>
-      <li><b>Захист від знімків екрана</b> (Windows)</li>
-      <li><b>Оновлення лише з підписом власника</b></li>
-    </ul>
   </section>
 
   <!-- 25 Відповідність -->
