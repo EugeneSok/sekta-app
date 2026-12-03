@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12160F">
+<meta name="theme-color" content="#070906">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Sekta 2.0 — єдина захищена платформа обробки інформації S-структури підрозділу">
@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
   :root{
+    --rail:#070906;
     --bg0:#0E1109; --bg1:#12160F; --bg2:#1B2016; --bg-elev:#232C1C;
     --border:#3A4728; --border-soft:#2C3620;
     --text:#EFF1E7; --text-dim:#C7CDB8; --text-muted:#8A957A; --text-subtle:#6C7B54;
@@ -25,12 +26,10 @@
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  html{background:var(--bg1)}
-  body{font-family:var(--sans);color:var(--text);background:var(--bg1);overflow:hidden}
-  /* overscan: canvas вилазить за viewport на 40px усіх боків → покриває гарантовано,
-     незалежно від адрес-бару / підтримки dvh|lvh (крайні лінії — декор, обрізка не важлива) */
-  #topo{position:fixed;top:-40px;left:-40px;width:calc(100vw + 80px);
-    height:calc(100vh + 80px);height:calc(100lvh + 80px);pointer-events:none;z-index:0}
+  /* Тло — як на сторінці завантаження (вхід): майже чорне з оливковим сяйвом згори */
+  html{background:var(--rail)}
+  body{font-family:var(--sans);color:var(--text);overflow:hidden;
+    background:radial-gradient(1200px 600px at 50% -10%,rgba(79,106,34,.22),transparent 60%),var(--rail)}
 
   #deck{position:fixed;inset:0;z-index:1}
   .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:7vh 8vw;opacity:0;transition:opacity .4s ease}
@@ -216,8 +215,8 @@
 
   @media print{
     @page{size:A4 landscape;margin:0}
-    html,body{overflow:visible;height:auto;background:var(--bg1)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    #topo,#bar,#dots,#num,#foot,#home,.hint,.nav{display:none!important}
+    html,body{overflow:visible;height:auto;background:var(--rail)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #bar,#dots,#num,#foot,#home,.hint,.nav{display:none!important}
     #deck{position:static}
     .slide{position:relative;inset:auto;display:flex!important;opacity:1!important;animation:none!important;width:100%;min-height:100vh;height:100vh;overflow:hidden;justify-content:center;page-break-after:always;break-after:page;border-bottom:1px solid var(--border)}
     .card:hover{transform:none;box-shadow:none}
@@ -226,7 +225,6 @@
 </style>
 </head>
 <body>
-<canvas id="topo"></canvas>
 <div id="bar"></div>
 <a id="home" href="./index.html">← Портал Sekta</a>
 <div class="hint">‹ › або стрілки ← → · свайп · F — екран · Ctrl/Cmd+P → PDF</div>
@@ -890,52 +888,6 @@
     go(i+(e.clientX>innerWidth*0.5?1:-1));
   });
   go(0);
-})();
-
-// ── Topo contour background (from sekta-app portal) ──
-(function(){
-  const cv=document.getElementById('topo');const cx=cv.getContext('2d');
-  const base=Array.from({length:256},(_,i)=>i);let seed=12345;
-  const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/0x100000000;};
-  for(let i=255;i>0;i--){const j=Math.floor(rng()*(i+1));[base[i],base[j]]=[base[j],base[i]];}
-  const P=[...base,...base];
-  const fade=t=>t*t*t*(t*(t*6-15)+10);const lerp=(a,b,t)=>a+t*(b-a);
-  const grad=(h,x,y)=>{const v=h&3,u=v<2?x:y,w=v<2?y:x;return((h&1)?-u:u)+((h&2)?-w:w);};
-  function noise(xi,yi){const X=Math.floor(xi)&255,Y=Math.floor(yi)&255;const xf=xi-Math.floor(xi),yf=yi-Math.floor(yi);
-    const u=fade(xf),v=fade(yf),a=P[X]+Y,b=P[X+1]+Y;
-    return lerp(lerp(grad(P[a],xf,yf),grad(P[b],xf-1,yf),u),lerp(grad(P[a+1],xf,yf-1),grad(P[b+1],xf-1,yf-1),u),v);}
-  function fbm(x,y){let v=0,a=1,f=1,m=0;for(let i=0;i<3;i++){v+=a*noise(x*f+22.8,y*f+15.1);m+=a;a*=0.45;f*=1.7;}return v/m;}
-  function elev(nx,ny){return Math.max(0,Math.min(1,(fbm(nx,ny)+0.8)/1.2));}
-  function draw(){
-    // розмір беремо з самого canvas (він 100dvh/100vw) — покриває весь екран навіть коли ховається адрес-бар
-    const W=cv.clientWidth||window.innerWidth,H=cv.clientHeight||window.innerHeight;cv.width=W;cv.height=H;
-    cx.fillStyle='#12160F';cx.fillRect(0,0,W,H);
-    const gx=120,gy=Math.max(160,Math.round(H/W*gx));
-    const g=new Float32Array((gx+1)*(gy+1));
-    for(let j=0;j<=gy;j++)for(let i=0;i<=gx;i++)g[j*(gx+1)+i]=elev(i/gx,j/gy);
-    const cw=W/gx,ch=H/gy;
-    for(let l=1;l<22;l++){const t=l/22,isI=l%5===0;cx.beginPath();
-      cx.strokeStyle=`rgba(175,203,78,${isI?.34:.16})`;cx.lineWidth=isI?1.4:.85;
-      for(let j=0;j<gy;j++){for(let i=0;i<gx;i++){
-        const v00=g[j*(gx+1)+i],v10=g[j*(gx+1)+i+1],v01=g[(j+1)*(gx+1)+i],v11=g[(j+1)*(gx+1)+i+1];
-        const x=i*cw,y=j*ch,lr=(a,b)=>b===a?0:(t-a)/(b-a),pts=[];
-        if((v00>t)!==(v10>t))pts.push([x+lr(v00,v10)*cw,y]);
-        if((v10>t)!==(v11>t))pts.push([x+cw,y+lr(v10,v11)*ch]);
-        if((v01>t)!==(v11>t))pts.push([x+lr(v01,v11)*cw,y+ch]);
-        if((v00>t)!==(v01>t))pts.push([x,y+lr(v00,v01)*ch]);
-        if(pts.length>=2){cx.moveTo(pts[0][0],pts[0][1]);cx.lineTo(pts[1][0],pts[1][1]);}
-        if(pts.length===4){cx.moveTo(pts[2][0],pts[2][1]);cx.lineTo(pts[3][0],pts[3][1]);}
-      }}cx.stroke();}
-    cx.setLineDash([2,10]);cx.strokeStyle='rgba(175,203,78,0.07)';cx.lineWidth=0.5;
-    for(let n=1;n<=3;n++){cx.beginPath();cx.moveTo(W*n/4,0);cx.lineTo(W*n/4,H);cx.stroke();
-      cx.beginPath();cx.moveTo(0,H*n/4);cx.lineTo(W,H*n/4);cx.stroke();}
-    cx.setLineDash([]);
-  }
-  const redraw=()=>{clearTimeout(window._t);window._t=setTimeout(draw,150);};
-  draw();
-  window.addEventListener('resize',redraw);
-  window.addEventListener('orientationchange',redraw);
-  if(window.visualViewport) window.visualViewport.addEventListener('resize',redraw);
 })();
 </script>
 </body>
