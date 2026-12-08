@@ -236,6 +236,33 @@
     #dots{bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 140px)}
   }
 
+  /* Сервіси в роботі: плитки → галерея знімків (лайтбокс) */
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:1.4rem;max-width:1240px}
+  .tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+    background:rgba(27,32,22,.82);border:1px solid var(--border);transition:border-color .2s,transform .2s,box-shadow .2s}
+  .tile:hover,.tile:focus-visible{border-color:rgba(175,203,78,.6);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--border-soft);background:var(--bg1)}
+  .tile .tl{display:flex;flex-direction:column;gap:.15rem;padding:.5rem .7rem .6rem}
+  .tile .tl b{font-family:var(--disp);color:var(--accent-hi);font-size:.9rem;letter-spacing:.03em;line-height:1.2}
+  .tile .tl i{font-style:normal;font-family:var(--mono);font-size:.66rem;color:var(--text-subtle)}
+  #lb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
+    background:rgba(7,9,6,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3.2rem 5.5rem 1.4rem}
+  #lb.on{display:flex}
+  #lb figure{display:flex;flex-direction:column;align-items:center;gap:.7rem;max-width:100%;max-height:100%;min-height:0}
+  #lb img{max-width:100%;max-height:calc(100vh - 9rem);object-fit:contain;border-radius:10px;border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.6);background:var(--bg1)}
+  #lb figcaption{color:var(--text-dim);font-size:.95rem;text-align:center;max-width:90ch;line-height:1.45}
+  #lb figcaption b{color:var(--accent-hi);font-family:var(--disp);letter-spacing:.03em;margin-right:.4rem}
+  #lb .lbn{position:absolute;top:1rem;left:1.4rem;font-family:var(--mono);font-size:.76rem;color:var(--text-subtle)}
+  #lb .lbx{position:absolute;top:.8rem;right:1.2rem}
+  #lb .lbp,#lb .lbf{position:absolute;top:50%;transform:translateY(-50%)}
+  #lb .lbp{left:1.2rem}#lb .lbf{right:1.2rem}
+  #lb button{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:26px;cursor:pointer}
+  #lb button:hover{border-color:var(--accent);color:var(--accent-hi)}
+  #lb button:disabled{opacity:.25;cursor:default}
+  @media(max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}#lb{padding:3rem .6rem 4.5rem}#lb .lbp,#lb .lbf{top:auto;bottom:.8rem;transform:none}}
+
   @media(prefers-reduced-motion:reduce){
     .slide.on{animation:none}.slide{transition:none}
     .diagram .flow{animation:none}
@@ -259,6 +286,13 @@
 <div class="hint">‹ › або стрілки ← → · свайп · F — екран · Ctrl/Cmd+P → PDF</div>
 <div id="foot">SEKTA 2.0 · єдина захищена платформа S-структури</div>
 <div id="num"></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Знімки сервісу">
+  <span class="lbn" id="lbn"></span>
+  <button class="lbx" id="lbx" aria-label="Закрити">×</button>
+  <button class="lbp" id="lbp" aria-label="Попередній знімок">‹</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <button class="lbf" id="lbf" aria-label="Наступний знімок">›</button>
+</div>
 <button id="prev" class="nav" aria-label="Назад">‹</button>
 <button id="next" class="nav" aria-label="Далі">›</button>
 
@@ -672,6 +706,14 @@
     </div>
   </section>
 
+  <!-- 19 Сервіси в роботі: плитки → знімки -->
+  <section class="slide" id="v-roboti">
+    <div class="eyebrow">Сервіси · у роботі</div>
+    <h2>Як це виглядає</h2>
+    <p class="lead">Натисніть плитку — відкриються знімки сервісу, гортайте стрілками. Дані на знімках <b>вигадані</b>.</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
   <!-- 19 Sekta APP -->
   <section class="slide">
     <div class="eyebrow">Доступ до сервісів</div>
@@ -944,6 +986,7 @@
 
 <div id="dots"></div>
 
+<script src="./shots/shots.js"></script>
 <script>
 (function(){
   const slides=[...document.querySelectorAll('.slide')];
@@ -953,6 +996,36 @@
   const prev=document.getElementById('prev');
   const next=document.getElementById('next');
   let i=0;
+  // Сервіси в роботі: плитки й лайтбокс зі знімками (shots/<сервіс>/<n>.webp)
+  const SHOTS=window.SHOTS||[];
+  const tiles=document.getElementById('tiles');
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
+  const lbp=document.getElementById('lbp'),lbf=document.getElementById('lbf');
+  let svc=null,k=0;
+  SHOTS.forEach(s=>{
+    const b=document.createElement('button');b.className='tile';b.type='button';
+    b.innerHTML='<img loading="lazy" alt=""><span class="tl"><b></b><i></i></span>';
+    b.querySelector('img').src=s.shots[0].src;
+    b.querySelector('b').textContent=s.name;
+    b.querySelector('i').textContent=s.tag+' · '+s.shots.length;
+    b.addEventListener('click',e=>{e.stopPropagation();open(s,0);});
+    tiles.appendChild(b);
+  });
+  function show(){
+    const x=svc.shots[k];
+    lbi.src=x.src;lbi.alt=svc.name+': '+x.cap;
+    lbc.innerHTML='';const t=document.createElement('b');t.textContent=svc.name;lbc.append(t,x.cap);
+    lbn.textContent=(k+1)+' / '+svc.shots.length;
+    lbp.disabled=(k===0);lbf.disabled=(k===svc.shots.length-1);
+    const n=svc.shots[k+1];if(n){const im=new Image();im.src=n.src;}
+  }
+  function open(s,n){svc=s;k=n;show();lb.classList.add('on');}
+  function close(){lb.classList.remove('on');svc=null;}
+  function step(d){if(!svc)return;k=Math.max(0,Math.min(svc.shots.length-1,k+d));show();}
+  lbp.addEventListener('click',e=>{e.stopPropagation();step(-1);});
+  lbf.addEventListener('click',e=>{e.stopPropagation();step(1);});
+  document.getElementById('lbx').addEventListener('click',e=>{e.stopPropagation();close();});
+  lb.addEventListener('click',e=>{e.stopPropagation();if(e.target===lb)close();});
   slides.forEach((_,k)=>{const d=document.createElement('i');d.onclick=e=>{e.stopPropagation();go(k);};dots.appendChild(d);});
   prev.addEventListener('click',e=>{e.stopPropagation();go(i-1);});
   next.addEventListener('click',e=>{e.stopPropagation();go(i+1);});
@@ -967,6 +1040,12 @@
     if(slides[i]) slides[i].scrollTop=0;   // новий слайд — з початку (для скрол-режиму на мобілці)
   }
   document.addEventListener('keydown',e=>{
+    if(svc){
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){step(1);e.preventDefault();}
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){step(-1);e.preventDefault();}
+      else if(e.key==='Escape'){close();}
+      return;
+    }
     if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){go(i+1);e.preventDefault();}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(i-1);}
     else if(e.key==='Home'){go(0);}
@@ -979,7 +1058,7 @@
     if(sx==null)return;
     const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
     // горизонтальний свайп навігує; вертикальний = скрол слайда, не чіпаємо
-    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) go(i+(dx<0?1:-1));
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ if(svc) step(dx<0?1:-1); else go(i+(dx<0?1:-1)); }
     sx=sy=null;
   },{passive:true});
   document.getElementById('deck').addEventListener('click',e=>{
