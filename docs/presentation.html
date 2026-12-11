@@ -388,7 +388,7 @@
     <h2>S-структура як єдине ціле</h2>
     <p class="lead">Кожна служба працює у своєму сервісі, але всі вони — частини однієї платформи: спільний вхід, однакові правила доступу, спільні дані про людей, один журнал подій.</p>
     <div class="diagram">
-      <svg viewBox="0 0 1000 430" role="img" aria-label="Усі сервіси навколо єдиної платформи Sekta: S1 — Особовий склад і Стройовка, S3 — Графік, Бойова підготовка, Оповіщення, S4 — Логістика, Обʼєднаний склад і Облік майна (БАК), S5 — Закупки, S6 — Облік майна й документообіг, Combat — S1–S6">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Усі сервіси навколо єдиної платформи Sekta: S1 — Особовий склад і Стройовка, S3 — Графік, Бойова підготовка, Облік майна (БАК), S4 — Логістика й Обʼєднаний склад, S5 — Закупки, S6 — Облік майна й документообіг, Оповіщення, Combat — S1–S6">
         <g>
           <path class="flow slow" d="M500 180 L300 51"/><path class="flow slow" d="M500 180 L300 131"/><path class="flow slow" d="M500 180 L300 211"/><path class="flow slow" d="M500 180 L300 291"/><path class="flow slow" d="M500 180 L300 371"/><path class="flow slow" d="M500 180 L700 51"/><path class="flow slow" d="M500 180 L700 131"/><path class="flow slow" d="M500 180 L700 211"/><path class="flow slow" d="M500 180 L700 291"/><path class="flow slow" d="M500 180 L700 371"/><path class="flow slow" d="M500 180 L500 340"/>
         </g>
@@ -406,18 +406,18 @@
         <rect class="n" x="10" y="260" width="290" height="62" rx="14"/>
         <text class="t" x="30" y="287">Бойова підготовка</text><text class="s" x="30" y="309"><tspan class="lbl">БП</tspan> · заняття · зрізи · звіти</text>
         <rect class="n" x="10" y="340" width="290" height="62" rx="14"/>
-        <text class="t" x="30" y="367">Оповіщення</text><text class="s" x="30" y="389"><tspan class="lbl yel">незабаром</tspan> · абоненти · табло</text>
+        <text class="t" x="30" y="367">Облік майна (БАК)</text><text class="s" x="30" y="389"><tspan class="lbl">БАК</tspan> · накладні · видача · залишки</text>
 
         <rect class="n" x="700" y="20" width="290" height="62" rx="14"/>
         <text class="t" x="720" y="47">Логістика S4</text><text class="s" x="720" y="69"><tspan class="lbl">S4</tspan> · речове · ПММ · ТО · генератори</text>
         <rect class="n" x="700" y="100" width="290" height="62" rx="14"/>
         <text class="t" x="720" y="127">Обʼєднаний склад</text><text class="s" x="720" y="149"><tspan class="lbl">S4</tspan> · надходження · видача · списання</text>
         <rect class="n" x="700" y="180" width="290" height="62" rx="14"/>
-        <text class="t" x="720" y="207">Облік майна (БАК)</text><text class="s" x="720" y="229"><tspan class="lbl">S4</tspan> · накладні · видача · залишки</text>
+        <text class="t" x="720" y="207">Закупки та потреби</text><text class="s" x="720" y="229"><tspan class="lbl">S5</tspan> · кошти · потреби · контрагенти</text>
         <rect class="n" x="700" y="260" width="290" height="62" rx="14"/>
-        <text class="t" x="720" y="287">Закупки та потреби</text><text class="s" x="720" y="309"><tspan class="lbl">S5</tspan> · кошти · потреби · контрагенти</text>
+        <text class="t" x="720" y="287">Облік майна S6</text><text class="s" x="720" y="309"><tspan class="lbl">S6</tspan> · майно звʼязку · документообіг</text>
         <rect class="n" x="700" y="340" width="290" height="62" rx="14"/>
-        <text class="t" x="720" y="367">Облік майна S6</text><text class="s" x="720" y="389"><tspan class="lbl">S6</tspan> · майно звʼязку · документообіг</text>
+        <text class="t" x="720" y="367">Оповіщення</text><text class="s" x="720" y="389"><tspan class="lbl yel">незабаром</tspan> · абоненти · табло</text>
 
         <rect class="n" x="375" y="340" width="250" height="62" rx="14"/>
         <text class="t" x="500" y="367" text-anchor="middle">Combat</text><text class="s" x="500" y="389" text-anchor="middle"><tspan class="lbl">S1–S6</tspan> · облік · ISTAR · карта</text>
@@ -499,7 +499,7 @@
       <div class="card"><div class="hd"><h3>Бойова підготовка</h3><span class="stag">БП</span></div><p>Заняття, контрольні зрізи, відвідуваність, оцінки.</p></div>
       <div class="card"><div class="hd"><h3>Логістика S4</h3><span class="stag">S4</span></div><p>Речове майно, ПММ, ТО техніки, генератори.</p></div>
       <div class="card"><div class="hd"><h3>Обʼєднаний склад</h3><span class="stag">S4</span></div><p>Надходження, видача, витрата, Акт списання.</p></div>
-      <div class="card"><div class="hd"><h3>Облік майна (БАК)</h3><span class="stag">S4</span></div><p>Накладні, видача, втрати, залишки за серійними.</p></div>
+      <div class="card"><div class="hd"><h3>Облік майна (БАК)</h3><span class="stag">БАК</span></div><p>Накладні, видача, втрати, залишки за серійними.</p></div>
       <div class="card"><div class="hd"><h3>Закупки та потреби</h3><span class="stag">S5</span></div><p>Джерела коштів, закупки, потреби, контрагенти.</p></div>
       <div class="card"><div class="hd"><h3>Облік майна S6</h3><span class="stag">S6</span></div><p>Майно служби зв’язку + документообіг служби.</p></div>
       <div class="card"><div class="hd"><h3>Оповіщення</h3><span class="stag soon">незабаром</span></div><p>Оповіщення абонентів, табло прибуття.</p></div>
@@ -653,7 +653,7 @@
   <!-- 15 Облік майна (БАК) -->
   <section class="slide">
     <div class="eyebrow">Сервіси · майно</div>
-    <div class="proj-head"><span class="proj-tag">S4</span><h2>Облік майна (БАК)</h2></div>
+    <div class="proj-head"><span class="proj-tag">БАК</span><h2>Облік майна (БАК)</h2></div>
     <p class="lead">Облік майна за накладними й <b>серійними номерами</b>: що надійшло, кому видано, що втрачено і скільки лишилось.</p>
     <div class="caps">
       <div><b>Залишки</b><span>Прихід − видано − втрачено, з серійними номерами.</span></div>

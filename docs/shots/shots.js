@@ -184,7 +184,7 @@ window.SHOTS = [
  },
  {
   "name": "Облік майна (БАК)",
-  "tag": "S4",
+  "tag": "БАК",
   "shots": [
    {
     "src": "./shots/bak/1.webp",
