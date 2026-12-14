@@ -250,7 +250,7 @@
     .work-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
     .work-head p { font-size: 14px; color: var(--mute); }
 
-    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 10px; }
     .tab {
       display: flex;
       flex-direction: column;
@@ -466,7 +466,7 @@
     <div class="hero">
       <div class="hero-text">
         <h1>Захищений портал підрозділу</h1>
-        <p>Один застосунок — Windows, Android, macOS, Debian і пульти DJI.</p>
+        <p>Один застосунок — Windows, Android, macOS, Debian, пульти DJI і НРК.</p>
       </div>
       <div class="hero-action">
         <a class="cta" id="cta" href="#platforms">
@@ -526,6 +526,10 @@
         <button class="tab" type="button" data-platform="pilot" aria-pressed="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><circle cx="8" cy="14.5" r="2"/><circle cx="16" cy="14.5" r="2"/><path d="M7 9V5M17 9V5"/></svg>
           <span class="tab-text"><span class="tab-name">Пульти DJI</span><span class="tab-badge"></span></span>
+        </button>
+        <button class="tab" type="button" data-platform="nrk" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M8 8V5h6l2 3"/></svg>
+          <span class="tab-text"><span class="tab-name">НРК</span><span class="tab-badge"></span></span>
         </button>
       </div>
 
@@ -621,6 +625,32 @@ const PLATFORMS = {
     issues: [
       { q: 'INSTALL_FAILED_UPDATE_INCOMPATIBLE', a: 'На пульті стара збірка Sekta Pilot з іншим підписом. Видали її (ключ пари й налаштування доведеться ввести знову) і встанови ще раз.', code: 'adb uninstall com.eugeneappleid.sekta.pilot' },
       { q: 'Комп\'ютер не бачить пульт', a: 'Інший кабель (з передаванням даних), розблокований екран пульта; перезапусти adb.', code: 'adb kill-server && adb devices' },
+    ],
+  },
+  nrk: {
+    name: 'НРК — режим «Борт»',
+    short: 'НРК',
+    req: 'Планшет Android · Windows · macOS',
+    files: [
+      { asset: 'sekta-android.apk', meta: 'Android — планшет оператора' },
+      { asset: 'sekta-windows.zip', meta: 'Windows — ноутбук оператора' },
+      { asset: 'sekta-macos.zip', meta: 'macOS' },
+    ],
+    notes: [
+      'Це звичайний застосунок Sekta: режим «Борт» (керування НРК, камери, пульт) вмикається окремою фразою — її видає адміністратор.',
+      'Режим «Борт» — з версії 1.17.0.',
+    ],
+    steps: [
+      { t: 'Встанови застосунок', d: 'Файл для своєї системи вище; порядок встановлення — на вкладці Android, Windows чи macOS.' },
+      { t: 'Увійди фразою режиму «Борт»', d: 'Перший запуск → «Фраза» → фраза від адміністратора → PIN-код. Застосунок відкриватиметься одразу на «Борті».' },
+      { t: 'Підключи VPN', d: 'Шестерня в шапці → VPN → завантаж конфіг від адміністратора.' },
+      { t: 'Додай засіб', d: '«Засіб» → «Новий засіб»: адреса борту, камери, пульт — або «Імпорт з файла» від адміністратора.' },
+      { t: 'Підключи пульт', d: 'Пульт RC у режимі USB-джойстика: на планшеті — через OTG-кабель, на комп\'ютері — USB. Застосунок розпізнає його й призначить осі сам.' },
+    ],
+    issues: [
+      { q: 'Пульт не видно', a: 'На пульті EdgeTX при підключенні обери «USB Joystick». На Android — кабель OTG, що передає дані.' },
+      { q: 'Перемикачі пульта нічого не роблять', a: 'Їх треба призначити на канали в моделі пульта (MDL → Mixes, канали 5–8); тоді в «Засіб» → «Пульт» → «Дії» їм можна призначити дії.' },
+      { q: 'Борт не на звʼязку', a: 'Перевір, що VPN увімкнено, і адресу борту в налаштуваннях засобу. Деталі — Налаштування → «Технічний стан борту».' },
     ],
   },
 };
