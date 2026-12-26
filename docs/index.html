@@ -549,6 +549,8 @@ const PASSWORD_HASH = '1c945ea0c6e24c67616f6aa99f7239bc3fc520a39aa573790a61289a7
 const STORAGE_KEY   = 'sekta_auth_v1';
 const THEME_KEY     = 'sekta.theme';
 const REPO          = 'EugeneSok/sekta-app';
+// Запасне посилання, поки API не відповів. «Останнім» лишається реліз-міст 1.27.0 (його бачать застосунки ≤ 1.26.0):
+// із нього застосунок оновиться сам до новішого.
 const LATEST        = `https://github.com/${REPO}/releases/latest/download/`;
 
 // ── Системи ──────────────────────────────────────────────────────────────────
@@ -661,7 +663,7 @@ const PLATFORMS = {
 
 let detected = null;   // null — системи, для якої є збірка, не впізнано (напр. iPhone)
 let current  = 'windows';
-const release = {};    // asset → { url, size, sha }
+const release = {};    // asset → { url, size, sha, tag, date } — найновіший реліз, у якому цей файл є
 
 function detectPlatform() {
   const ua = navigator.userAgent;
@@ -718,7 +720,7 @@ function renderFile(f) {
   const top  = el('div', 'file-top');
   const text = el('div', 'file-text');
   text.append(el('span', 'file-name mono', f.asset));
-  text.append(el('span', 'file-meta', [f.meta, fmt(info.size)].filter(Boolean).join(' · ')));
+  text.append(el('span', 'file-meta', [f.meta, info.tag, fmt(info.size)].filter(Boolean).join(' · ')));
   const link = el('a', 'btn-download');
   link.href = fileUrl(f.asset);
   link.append(svg(ICON_DOWNLOAD), 'Завантажити');
@@ -815,10 +817,20 @@ function renderCta() {
     [f.asset, fmt(release[f.asset]?.size)].filter(Boolean).join(' · ');
 }
 
+// Версія й дата — того релізу, з якого береться перший файл обраної системи (збірки виходять окремими релізами).
+function renderVersion() {
+  const info = release[PLATFORMS[current].files[0].asset];
+  if (!info) return;
+  document.getElementById('version-label').textContent = info.tag;
+  document.getElementById('release-date').textContent =
+    info.date ? 'реліз ' + new Date(info.date).toLocaleDateString('uk-UA') : '';
+}
+
 function renderAll() {
   renderTabs();
   renderCard();
   renderCta();
+  renderVersion();
 }
 
 document.querySelectorAll('.tab').forEach(tab => {
@@ -924,20 +936,36 @@ document.getElementById('btn-theme').addEventListener('click', () => {
 });
 
 // ── GitHub Releases ──────────────────────────────────────────────────────────
+// Порівняння vX.Y.Z числами; не той вигляд — null.
+function versionOf(tag) {
+  const m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(tag || '');
+  return m ? m.slice(1).map(Number) : null;
+}
+function newer(a, b) {
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}
+
+// Перелік релізів, а не releases/latest: реліз може нести не всі збірки, а «останнім» лишається міст 1.27.0.
+// Кожен файл — з найновішого опублікованого релізу vX.Y.Z, у якому він є (так само обирає застосунок).
 function loadRelease() {
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`)
     .then(r => { if (!r.ok) throw r.status; return r.json(); })
-    .then(data => {
-      document.getElementById('version-label').textContent = data.tag_name || '—';
-      if (data.published_at) {
-        document.getElementById('release-date').textContent =
-          'реліз ' + new Date(data.published_at).toLocaleDateString('uk-UA');
-      }
-      (data.assets || []).forEach(a => {
-        if (a.name.endsWith('.sha256')) return;
-        const sha = (a.digest || '').startsWith('sha256:') ? a.digest.slice(7) : '';
-        release[a.name] = { url: a.browser_download_url, size: a.size, sha };
+    .then(list => {
+      if (!Array.isArray(list)) throw 'format';
+      const best = {};
+      list.forEach(rel => {
+        if (rel.draft || rel.prerelease) return;
+        const v = versionOf(rel.tag_name);
+        if (!v) return;
+        (rel.assets || []).forEach(a => {
+          if (a.name.endsWith('.sha256')) return;
+          if (best[a.name] && !newer(v, best[a.name].v)) return;
+          const sha = (a.digest || '').startsWith('sha256:') ? a.digest.slice(7) : '';
+          best[a.name] = { v, url: a.browser_download_url, size: a.size, sha, tag: rel.tag_name, date: rel.published_at };
+        });
       });
+      Object.entries(best).forEach(([name, info]) => { release[name] = info; });
       renderAll();
     })
     .catch(() => {
