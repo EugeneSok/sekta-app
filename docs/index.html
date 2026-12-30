@@ -250,15 +250,7 @@
     .work-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
     .work-head p { font-size: 14px; color: var(--mute); }
 
-    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 10px; }
-    /* Три розділи: Sekta APP (4 системи), DJI Pilot і НРК (по одній) — плитки однієї ширини в ряд. */
-    .tab-groups { display: grid; grid-template-columns: 4fr 1fr 1fr; gap: 14px 22px; }
-    .tab-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .tab-group > .tabs { flex: 1; }
-    @media (max-width: 680px) {
-      .tab-groups { grid-template-columns: 1fr 1fr; }
-      .tab-group.tg-app { grid-column: 1 / -1; }
-    }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .tab {
       display: flex;
       flex-direction: column;
@@ -338,6 +330,22 @@
       line-height: 1.5;
     }
     .note svg { margin-top: 2px; }
+
+    .os-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 20px 0; border-top: 1px solid var(--line); }
+    .os-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+    .os-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color .12s, background-color .12s;
+    }
+    .os-btn:hover { border-color: var(--mute); }
+    .os-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .os-bar + .note { margin-top: 16px; border-top: 1px solid var(--line); }
 
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--mute); }
     .steps-wrap { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; }
@@ -511,49 +519,22 @@
     <div class="work-col">
       <div class="work-head">
         <h2>Завантаження</h2>
-        <p>Оберіть застосунок і систему: файл, встановлення й рішення типових проблем — в одному місці.</p>
+        <p>Оберіть застосунок: файли, встановлення й рішення типових проблем — в одному місці.</p>
       </div>
 
-      <div class="tab-groups">
-        <div class="tab-group tg-app" role="group" aria-labelledby="tg-app-l">
-          <span class="section-label" id="tg-app-l">Sekta APP</span>
-          <div class="tabs">
-            <button class="tab" type="button" data-platform="windows" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.5 4.5v7H3zM11.5 4.35 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.4zM11.5 12.5H21V21l-9.5-1.35z"/></svg>
-              <span class="tab-text"><span class="tab-name">Windows</span><span class="tab-badge"></span></span>
-            </button>
-            <button class="tab" type="button" data-platform="macos" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
-              <span class="tab-text"><span class="tab-name">macOS</span><span class="tab-badge"></span></span>
-            </button>
-            <button class="tab" type="button" data-platform="android" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18C6 18.55 6.45 19 7 19H8V22C8 22.55 8.45 23 9 23S10 22.55 10 22V19H14V22C14 22.55 14.45 23 15 23S16 22.55 16 22V19H17C17.55 19 18 18.55 18 18V9H6V18ZM3.5 9C2.67 9 2 9.67 2 10.5V17.5C2 18.33 2.67 19 3.5 19S5 18.33 5 17.5V10.5C5 9.67 4.33 9 3.5 9ZM20.5 9C19.67 9 19 9.67 19 10.5V17.5C19 18.33 19.67 19 20.5 19S22 18.33 22 17.5V10.5C22 9.67 21.33 9 20.5 9ZM15.53 2.16L16.84.85C17.03.66 17.03.38 16.84.19 16.65 0 16.37 0 16.18.19L14.7 1.67C13.83 1.25 12.94 1 12 1S10.17 1.25 9.3 1.67L7.82.19C7.63 0 7.35 0 7.16.19 6.97.38 6.97.66 7.16.85L8.47 2.16C6.97 3.07 6 4.62 6 6.5V7H18V6.5C18 4.62 17.03 3.07 15.53 2.16ZM10 5H9V4H10V5ZM15 5H14V4H15V5Z"/></svg>
-              <span class="tab-text"><span class="tab-name">Android</span><span class="tab-badge"></span></span>
-            </button>
-            <button class="tab" type="button" data-platform="linux" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.9 3.2c-2.9-.6-5.9 1.1-6.8 4-.8 2.5.3 5.3 2.7 6.5-.9.1-1.8-.3-2.4-.9.6 2.4 3 3.9 5.4 3.5-2.6 1.6-6 1.1-8-1.1.9 3.6 4.3 6.1 8 5.9 4.3-.2 7.5-3.9 7.3-8.2-.1-2.6-1.6-4.9-3.9-6.1 1.6 1.4 2.1 3.7 1.2 5.6-.7 1.5-2.3 2.4-3.9 2.2-1.7-.2-3-1.7-2.9-3.4.1-1.4 1.3-2.5 2.7-2.4 1 .1 1.7.9 1.7 1.9 0 .7-.6 1.3-1.3 1.3"/></svg>
-              <span class="tab-text"><span class="tab-name">Linux (Debian)</span><span class="tab-badge"></span></span>
-            </button>
-          </div>
-        </div>
-        <div class="tab-group tg-pilot" role="group" aria-labelledby="tg-pilot-l">
-          <span class="section-label" id="tg-pilot-l">DJI Pilot</span>
-          <div class="tabs">
-            <button class="tab" type="button" data-platform="pilot" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><circle cx="8" cy="14.5" r="2"/><circle cx="16" cy="14.5" r="2"/><path d="M7 9V5M17 9V5"/></svg>
-              <span class="tab-text"><span class="tab-name">Пульти DJI</span><span class="tab-badge"></span></span>
-            </button>
-          </div>
-        </div>
-        <div class="tab-group tg-nrk" role="group" aria-labelledby="tg-nrk-l">
-          <span class="section-label" id="tg-nrk-l">НРК</span>
-          <div class="tabs">
-            <button class="tab" type="button" data-platform="nrk" aria-pressed="false">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M8 8V5h6l2 3"/></svg>
-              <span class="tab-text"><span class="tab-name">НРК</span><span class="tab-badge"></span></span>
-            </button>
-          </div>
-        </div>
+      <div class="tabs" role="group" aria-label="Застосунок">
+        <button class="tab" type="button" data-platform="app" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><rect x="15" y="9" width="6" height="11" rx="1.5" fill="var(--panel)"/></svg>
+          <span class="tab-text"><span class="tab-name">Sekta APP</span><span class="tab-badge"></span></span>
+        </button>
+        <button class="tab" type="button" data-platform="pilot" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><circle cx="8" cy="14.5" r="2"/><circle cx="16" cy="14.5" r="2"/><path d="M7 9V5M17 9V5"/></svg>
+          <span class="tab-text"><span class="tab-name">DJI Pilot</span><span class="tab-badge"></span></span>
+        </button>
+        <button class="tab" type="button" data-platform="nrk" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M8 8V5h6l2 3"/></svg>
+          <span class="tab-text"><span class="tab-name">НРК</span><span class="tab-badge"></span></span>
+        </button>
       </div>
 
       <section class="card" id="platform-card"></section>
@@ -578,7 +559,8 @@ const LATEST        = `https://github.com/${REPO}/releases/latest/download/`;
 
 // ── Системи ──────────────────────────────────────────────────────────────────
 // Файл доступний за прямим посиланням ще до відповіді API: size і sha — лише доповнення.
-const PLATFORMS = {
+// Системи Sekta APP: одна плитка, у картці — файл кожної системи й інструкція обраної.
+const APP_OS = {
   windows: {
     name: 'Windows',
     req: 'Windows 10/11 · WebView2 Runtime',
@@ -637,6 +619,13 @@ const PLATFORMS = {
     ],
     issues: [],
   },
+};
+
+const PLATFORMS = {
+  app: {
+    name: 'Sekta APP',
+    req: 'Windows 10/11 · macOS 12+ · Android 6.0+ · Debian 12+',
+  },
   pilot: {
     name: 'Sekta Pilot — пульти DJI',
     short: 'пульта DJI',
@@ -685,7 +674,8 @@ const PLATFORMS = {
 };
 
 let detected = null;   // null — системи, для якої є збірка, не впізнано (напр. iPhone)
-let current  = 'windows';
+let current  = 'app';
+let osView   = 'windows'; // система, чию інструкцію показує картка Sekta APP
 const release = {};    // asset → { url, size, sha, tag, date } — найновіший реліз, у якому цей файл є
 
 function detectPlatform() {
@@ -762,18 +752,19 @@ function renderFile(f) {
   return row;
 }
 
-function renderCard() {
-  const p    = PLATFORMS[current];
-  const card = document.getElementById('platform-card');
-  card.setAttribute('aria-label', p.name);
-  card.replaceChildren();
+// Абревіатури (APK) лишаються як є.
+const lowerFirst = t => (/^.\p{Ll}/u.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
 
-  const head = el('div', 'card-head');
-  head.append(el('h3', '', p.name), el('span', '', p.req));
-  card.append(head);
+// Файли Sekta APP: спершу система цього пристрою.
+function appFiles() {
+  const ids = Object.keys(APP_OS).sort((a, b) => (b === detected) - (a === detected));
+  return ids.flatMap(id => APP_OS[id].files.map(f => ({
+    asset: f.asset,
+    meta: `${APP_OS[id].name}${id === detected ? ' (ваша система)' : ''} — ${lowerFirst(f.meta)}`,
+  })));
+}
 
-  p.files.forEach(f => card.append(renderFile(f)));
-
+function renderGuide(card, p) {
   p.notes.forEach(n => {
     const note = el('div', 'note');
     note.append(svg(ICON_INFO), el('span', '', n));
@@ -815,19 +806,57 @@ function renderCard() {
   }
 }
 
+function renderOsBar(card) {
+  const bar = el('div', 'os-bar');
+  bar.append(el('span', 'section-label', 'Інструкція для'));
+  const sw = el('div', 'os-switch');
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Система');
+  Object.entries(APP_OS).forEach(([id, os]) => {
+    const b = el('button', 'os-btn', os.short || os.name);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(id === osView));
+    b.addEventListener('click', () => { osView = id; renderCard(); renderVersion(); });
+    sw.append(b);
+  });
+  bar.append(sw);
+  card.append(bar);
+}
+
+function renderCard() {
+  const p    = PLATFORMS[current];
+  const card = document.getElementById('platform-card');
+  card.setAttribute('aria-label', p.name);
+  card.replaceChildren();
+
+  const head = el('div', 'card-head');
+  head.append(el('h3', '', p.name), el('span', '', p.req));
+  card.append(head);
+
+  if (current === 'app') {
+    appFiles().forEach(f => card.append(renderFile(f)));
+    renderOsBar(card);
+    renderGuide(card, APP_OS[osView]);
+    return;
+  }
+
+  p.files.forEach(f => card.append(renderFile(f)));
+  renderGuide(card, p);
+}
+
 function renderTabs() {
   document.querySelectorAll('.tab').forEach(tab => {
     const id = tab.dataset.platform;
     tab.setAttribute('aria-pressed', String(id === current));
     tab.querySelector('.tab-badge').textContent =
-      id === detected ? 'Ваша система' : fmt(release[PLATFORMS[id].files[0].asset]?.size);
+      id === 'app' ? (detected ? 'Ваша система' : '4 системи') : fmt(release[PLATFORMS[id].files[0].asset]?.size);
   });
 }
 
 function renderCta() {
   const cta = document.getElementById('cta');
   if (!detected) return;
-  const p = PLATFORMS[detected];
+  const p = APP_OS[detected];
   const f = p.files[0];
   document.getElementById('cta-title').textContent = `Завантажити для ${p.short || p.name}`;
   // Архітектуру Linux браузер не каже надійно: вибір лишаємо людині.
@@ -842,7 +871,8 @@ function renderCta() {
 
 // Версія й дата — того релізу, з якого береться перший файл обраної системи (збірки виходять окремими релізами).
 function renderVersion() {
-  const info = release[PLATFORMS[current].files[0].asset];
+  const p    = current === 'app' ? APP_OS[osView] : PLATFORMS[current];
+  const info = release[p.files[0].asset];
   if (!info) return;
   document.getElementById('version-label').textContent = info.tag;
   document.getElementById('release-date').textContent =
@@ -861,6 +891,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     current = tab.dataset.platform;
     renderTabs();
     renderCard();
+    renderVersion();
   });
 });
 
@@ -999,7 +1030,7 @@ function loadRelease() {
 
 // ── Старт ────────────────────────────────────────────────────────────────────
 detected = detectPlatform();
-if (detected) current = detected;
+if (detected) osView = detected;
 renderAll();
 
 if (isAuthenticated()) {
